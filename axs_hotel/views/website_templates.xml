@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="website_hotels" name="Hotels">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5">
+                <h1 class="mb-4">Our Hotels</h1>
+                <p t-if="not hotels" class="text-muted">No hotel is open for online booking yet.</p>
+                <div class="row g-4">
+                    <div t-foreach="hotels" t-as="hotel" class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img t-if="hotel.image_1920" t-att-src="'/web/image/axh.hotel/%s/image_512' % hotel.id" class="card-img-top" t-att-alt="hotel.name"
+                                 style="height: 200px; object-fit: cover;"/>
+                            <div class="card-body">
+                                <h4 class="card-title" t-out="hotel.name"/>
+                                <p class="text-muted mb-2" t-if="hotel.city"><i class="fa fa-map-marker me-1"/><t t-out="hotel.city"/></p>
+                                <p class="mb-0">
+                                    <t t-foreach="hotel.amenity_ids" t-as="amenity"><span class="badge bg-light text-dark me-1"><i t-attf-class="fa {{ amenity.icon }} me-1"/><t t-out="amenity.name"/></span></t>
+                                </p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pb-3">
+                                <a t-attf-href="/hotel/#{hotel.id}" class="btn btn-primary">Check availability</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="website_hotel" name="Hotel Availability">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5">
+                <h1 t-out="hotel.name"/>
+                <div class="text-muted mb-3" t-if="hotel.description" t-field="hotel.description"/>
+                <div t-if="error == 'availability'" class="alert alert-warning">This room type is no longer available for these dates. Please choose another one.</div>
+                <div t-if="error == 'details'" class="alert alert-warning">Please enter your name, a valid email and dates from today.</div>
+                <form t-attf-action="/hotel/#{hotel.id}" method="get" class="row g-2 align-items-end mb-4 o_axh_search">
+                    <div class="col-6 col-md-3"><label class="form-label" for="checkin">Check-in</label>
+                        <input id="checkin" type="date" name="checkin" class="form-control" t-att-value="checkin"/></div>
+                    <div class="col-6 col-md-3"><label class="form-label" for="checkout">Check-out</label>
+                        <input id="checkout" type="date" name="checkout" class="form-control" t-att-value="checkout"/></div>
+                    <div class="col-6 col-md-2"><label class="form-label" for="adults">Adults</label>
+                        <input id="adults" type="number" min="1" max="20" name="adults" class="form-control" t-att-value="str(adults)"/></div>
+                    <div class="col-6 col-md-2"><label class="form-label" for="children">Children</label>
+                        <input id="children" type="number" min="0" max="20" name="children" class="form-control" t-att-value="str(children)"/></div>
+                    <div class="col-12 col-md-2"><button type="submit" class="btn btn-primary w-100">Search</button></div>
+                </form>
+                <p t-if="not offers" class="text-muted">No room type takes this number of guests.</p>
+                <div t-foreach="offers" t-as="offer" class="card mb-3 o_axh_offer">
+                    <div class="row g-0">
+                        <div class="col-md-4" t-if="offer['type'].image_1920">
+                            <img t-att-src="'/web/image/axh.room.type/%s/image_512' % offer['type'].id" class="img-fluid rounded-start h-100"
+                                 style="object-fit: cover;" t-att-alt="offer['type'].name"/>
+                        </div>
+                        <div class="col">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between flex-wrap">
+                                    <h4 class="card-title"><a t-attf-href="/hotel/room/#{offer['type'].id}" t-out="offer['type'].name"/></h4>
+                                    <div class="text-end">
+                                        <div class="fs-4 fw-bold" t-out="offer['total']" t-options="{'widget': 'monetary', 'display_currency': hotel.currency_id}"/>
+                                        <div class="small text-muted"><t t-out="offer['nights']"/> nights, before taxes</div>
+                                    </div>
+                                </div>
+                                <p class="small text-muted mb-2">Sleeps up to <t t-out="offer['type'].max_adults"/> adults<t t-if="offer['type'].max_children"> and <t t-out="offer['type'].max_children"/> <t t-if="offer['type'].max_children == 1">child</t><t t-else="">children</t></t>.
+                                    <t t-foreach="offer['type'].amenity_ids" t-as="amenity"><span class="ms-2"><i t-attf-class="fa {{ amenity.icon }} me-1"/><t t-out="amenity.name"/></span></t></p>
+                                <t t-if="offer['available']">
+                                    <form action="/hotel/book" method="post" class="row g-2">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <input type="hidden" name="room_type_id" t-att-value="offer['type'].id"/>
+                                        <input type="hidden" name="checkin" t-att-value="checkin"/>
+                                        <input type="hidden" name="checkout" t-att-value="checkout"/>
+                                        <input type="hidden" name="adults" t-att-value="adults"/>
+                                        <input type="hidden" name="children" t-att-value="str(children)"/>
+                                        <div class="col-md-4"><input name="name" class="form-control" placeholder="Full name" attrs="{'required': [('required', '!=', False)]}"/></div>
+                                        <div class="col-md-4"><input name="email" type="email" class="form-control" placeholder="Email" attrs="{'required': [('required', '!=', False)]}"/></div>
+                                        <div class="col-md-4"><input name="phone" class="form-control" placeholder="Phone"/></div>
+                                        <div class="col-md-9"><input name="note" class="form-control" placeholder="Special requests"/></div>
+                                        <div class="col-md-3"><button type="submit" class="btn btn-primary w-100">Request booking</button></div>
+                                    </form>
+                                </t>
+                                <div t-else="" class="text-danger fw-bold">Fully booked for these dates</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="website_room_type" name="Room Type">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5">
+                <a t-attf-href="/hotel/#{hotel.id}" class="d-inline-block mb-3"><i class="fa fa-chevron-left me-1"/><t t-out="hotel.name"/></a>
+                <div class="row g-4">
+                    <div class="col-md-6" t-if="rtype.image_1920">
+                        <img t-att-src="'/web/image/axh.room.type/%s/image_1024' % rtype.id" class="img-fluid rounded" t-att-alt="rtype.name"/>
+                    </div>
+                    <div class="col-md-6">
+                        <h1 t-out="rtype.name"/>
+                        <p class="fs-5">From <strong t-out="rtype.list_price" t-options="{'widget': 'monetary', 'display_currency': hotel.currency_id}"/> per night</p>
+                        <p>Sleeps up to <t t-out="rtype.max_adults"/> adults<t t-if="rtype.max_children"> and <t t-out="rtype.max_children"/> <t t-if="rtype.max_children == 1">child</t><t t-else="">children</t></t>.</p>
+                        <ul class="list-unstyled">
+                            <li t-foreach="rtype.amenity_ids" t-as="amenity"><i t-attf-class="fa {{ amenity.icon }} me-2"/><t t-out="amenity.name"/></li>
+                        </ul>
+                        <div t-field="rtype.description"/>
+                        <a t-attf-href="/hotel/#{hotel.id}" class="btn btn-primary mt-3">Check availability</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="website_booking_done" name="Booking Request Received">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5 text-center">
+                <i class="fa fa-check-circle fa-4x text-success mb-3"/>
+                <h1>Thank you</h1>
+                <p class="fs-5">Your booking request <strong t-out="booking.name"/> at <t t-out="hotel.name"/> is received.</p>
+                <p class="text-muted">We confirm it by email shortly<t t-if="hotel.advance_percent">, with the advance payment to make</t>.</p>
+            </div>
+        </t>
+    </template>
+
+    <template id="website_rating" name="Rate Your Stay">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5" style="max-width: 640px;">
+                <h1>Rate your stay</h1>
+                <p class="text-muted"><t t-out="booking.hotel_id.name"/>, booking <t t-out="booking.name"/></p>
+                <t t-if="booking.rating">
+                    <div class="alert alert-success">Thank you for your rating of <t t-out="booking.rating"/> out of 5.</div>
+                </t>
+                <form t-else="" method="post" class="o_axh_rating">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="mb-3">
+                        <t t-foreach="[1, 2, 3, 4, 5]" t-as="value">
+                            <input type="radio" class="btn-check" name="rating" t-att-id="'r%s' % value" t-att-value="value" attrs="{'required': [('required', '!=', False)]}"/>
+                            <label class="btn btn-outline-warning me-1" t-att-for="'r%s' % value"><t t-out="value"/> <i class="fa fa-star"/></label>
+                        </t>
+                    </div>
+                    <textarea name="comment" class="form-control mb-3" rows="4" placeholder="Tell us about your stay (optional)"/>
+                    <button type="submit" class="btn btn-primary">Send</button>
+                </form>
+            </div>
+        </t>
+    </template>
+</odoo>

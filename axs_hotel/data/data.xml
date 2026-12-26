@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_booking" model="ir.sequence">
+            <field name="name">Hotel Booking</field>
+            <field name="code">axh.booking</field>
+            <field name="prefix">BK/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="product_advance" model="product.product">
+            <field name="name">Booking Advance</field>
+            <field name="type">service</field>
+            <field name="list_price">0</field>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="supplier_taxes_id" eval="[(6, 0, [])]"/>
+        </record>
+
+        <record id="product_commission" model="product.product">
+            <field name="name">Booking Agent Commission</field>
+            <field name="type">service</field>
+            <field name="list_price">0</field>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="supplier_taxes_id" eval="[(6, 0, [])]"/>
+        </record>
+
+        <record id="cleaning_bed" model="axh.cleaning.item"><field name="name">Change bed linen</field><field name="sequence">10</field></record>
+        <record id="cleaning_bathroom" model="axh.cleaning.item"><field name="name">Clean bathroom</field><field name="sequence">20</field></record>
+        <record id="cleaning_towels" model="axh.cleaning.item"><field name="name">Replace towels</field><field name="sequence">30</field></record>
+        <record id="cleaning_floor" model="axh.cleaning.item"><field name="name">Vacuum and mop floor</field><field name="sequence">40</field></record>
+        <record id="cleaning_minibar" model="axh.cleaning.item"><field name="name">Check minibar</field><field name="sequence">50</field></record>
+        <record id="cleaning_amenities" model="axh.cleaning.item"><field name="name">Restock amenities</field><field name="sequence">60</field></record>
+
+        <record id="amenity_wifi" model="axh.amenity"><field name="name">Wi-Fi</field><field name="icon">fa-wifi</field></record>
+        <record id="amenity_ac" model="axh.amenity"><field name="name">Air Conditioning</field><field name="icon">fa-snowflake-o</field></record>
+        <record id="amenity_tv" model="axh.amenity"><field name="name">Television</field><field name="icon">fa-television</field></record>
+        <record id="amenity_coffee" model="axh.amenity"><field name="name">Coffee Machine</field><field name="icon">fa-coffee</field></record>
+        <record id="amenity_bath" model="axh.amenity"><field name="name">Bathtub</field><field name="icon">fa-bath</field></record>
+        <record id="facility_parking" model="axh.amenity"><field name="name">Parking</field><field name="icon">fa-car</field><field name="kind">hotel</field></record>
+        <record id="facility_pool" model="axh.amenity"><field name="name">Swimming Pool</field><field name="icon">fa-tint</field><field name="kind">hotel</field></record>
+        <record id="facility_restaurant" model="axh.amenity"><field name="name">Restaurant</field><field name="icon">fa-cutlery</field><field name="kind">hotel</field></record>
+        <record id="facility_gym" model="axh.amenity"><field name="name">Fitness Room</field><field name="icon">fa-heartbeat</field><field name="kind">hotel</field></record>
+    </data>
+
+    <record id="cron_cancel_unpaid" model="ir.cron">
+        <field name="name">Hotel: cancel bookings with an unpaid advance</field>
+        <field name="model_id" ref="model_axh_booking"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_cancel_unpaid()</field>
+        <field name="interval_number">1</field>
+        <field name="numbercall">-1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="cron_daily_housekeeping" model="ir.cron">
+        <field name="name">Hotel: daily cleaning tasks</field>
+        <field name="model_id" ref="model_axh_housekeeping_task"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_daily()</field>
+        <field name="interval_number">1</field>
+        <field name="numbercall">-1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="menu_website_hotels" model="website.menu">
+        <field name="name">Hotels</field>
+        <field name="url">/hotels</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">40</field>
+    </record>
+</odoo>

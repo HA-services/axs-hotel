@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.axs.hotel</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="96"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="Hotel" string="Hotel" data-key="axs_hotel"
+                     groups="axs_hotel.group_axh_manager">
+                    <h2>Hotels</h2>
+                    <div class="row mt16 o_settings_container" name="axh_hotels">
+                        <div class="col-12 col-lg-6 o_setting_box" id="axh_setting_hotels">
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Hotels and Policies</span>
+                                <div class="text-muted">Check-in times, advance payments, room assignment, invoicing, documents, housekeeping, extra guest charges and emails are set on each hotel.</div>
+                                <div class="content-group mt-2">
+                                    <button name="%(action_hotel)d" type="action" string="Hotels" icon="fa-arrow-right" class="btn-link"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axh_setting_seasons">
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Seasonal Prices</span>
+                                <div class="text-muted">Fixed prices or percentage changes per night for some dates and room types, with minimum stays.</div>
+                                <div class="content-group mt-2">
+                                    <button name="%(action_season)d" type="action" string="Seasons" icon="fa-arrow-right" class="btn-link"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h2>Website</h2>
+                    <div class="row mt16 o_settings_container" name="axh_website">
+                        <div class="col-12 col-lg-6 o_setting_box" id="axh_setting_crm">
+                            <div class="o_setting_left_pane">
+                                <field name="module_crm"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="module_crm" string="Booking Requests to CRM"/>
+                                <div class="text-muted">Each booking request from the website also creates an opportunity in CRM.</div>
+                                <div class="content-group mt-2" attrs="{'invisible': [('axh_crm_installed', '=', False)]}">
+                                    <field name="axh_crm_installed" invisible="1"/>
+                                    <field name="axh_inquiry_to_crm" class="me-2"/>
+                                    <label for="axh_inquiry_to_crm" string="Create opportunities from booking requests" class="o_light_label"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_hotel_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'axs_hotel', 'bin_size': False}</field>
+    </record>
+</odoo>
