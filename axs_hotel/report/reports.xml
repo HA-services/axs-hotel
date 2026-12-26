@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_booking" model="ir.actions.report">
+        <field name="name">Booking Confirmation</field>
+        <field name="model">axh.booking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">axs_hotel.report_booking</field>
+        <field name="report_file">axs_hotel.report_booking</field>
+        <field name="print_report_name">'Booking - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_axh_booking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_booking">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Booking <span t-field="o.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <strong>Guest</strong>
+                                <div t-field="o.partner_id" t-options="{'widget': 'contact', 'fields': ['name', 'address', 'phone', 'email']}"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Hotel</strong>
+                                <div t-field="o.hotel_id.name"/>
+                                <div>Check-in: <span t-field="o.checkin_date"/> from <t t-out="'%02d:%02d' % divmod(int(round(o.hotel_id.checkin_time * 60)), 60)"/></div>
+                                <div>Check-out: <span t-field="o.checkout_date"/> until <t t-out="'%02d:%02d' % divmod(int(round(o.hotel_id.checkout_time * 60)), 60)"/></div>
+                                <div>Status: <span t-field="o.state"/></div>
+                            </div>
+                        </div>
+                        <table class="table table-sm">
+                            <thead><tr><th>Room</th><th>Dates</th><th class="text-end">Guests</th><th class="text-end">Nights</th><th class="text-end">Amount</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td><span t-field="line.room_type_id.name"/> <t t-if="line.room_id">(<span t-field="line.room_id.name"/>)</t></td>
+                                    <td><span t-field="line.date_from"/> to <span t-field="line.date_to"/></td>
+                                    <td class="text-end"><t t-out="line.adults + line.teens + line.children + line.infants"/></td>
+                                    <td class="text-end"><span t-field="line.nights"/></td>
+                                    <td class="text-end"><span t-field="line.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h5 class="mt-3">Nightly rates</h5>
+                        <table class="table table-sm">
+                            <thead><tr><th>Night</th><th>Room</th><th>Season</th><th class="text-end">Price</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="o._nightly_breakdown()" t-as="row">
+                                    <td><t t-out="row['night']" t-options="{'widget': 'date'}"/></td>
+                                    <td><t t-out="row['room']"/></td>
+                                    <td><t t-out="row['season']"/></td>
+                                    <td class="text-end"><t t-out="row['price']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="row justify-content-end">
+                            <div class="col-5">
+                                <table class="table table-sm">
+                                    <tr><td>Rooms</td><td class="text-end"><span t-field="o.amount_rooms"/></td></tr>
+                                    <tr t-if="o.amount_extra"><td>Extra guests</td><td class="text-end"><span t-field="o.amount_extra"/></td></tr>
+                                    <tr t-if="o.amount_services"><td>Services</td><td class="text-end"><span t-field="o.amount_services"/></td></tr>
+                                    <tr t-if="o.amount_meals"><td>Meals</td><td class="text-end"><span t-field="o.amount_meals"/></td></tr>
+                                    <tr class="fw-bold"><td>Total before taxes</td><td class="text-end"><span t-field="o.amount_untaxed"/></td></tr>
+                                    <tr t-if="o.advance_amount"><td>Advance required</td><td class="text-end"><span t-field="o.advance_amount"/></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <p t-if="o.note"><strong>Notes: </strong><span t-field="o.note"/></p>
+                        <p class="mt-5">Guest signature: ______________________________</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_tasks" model="ir.actions.report">
+        <field name="name">Cleaning To-Do List</field>
+        <field name="model">axh.housekeeping.task</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">axs_hotel.report_tasks</field>
+        <field name="report_file">axs_hotel.report_tasks</field>
+        <field name="binding_model_id" ref="model_axh_housekeeping_task"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_tasks">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <h2>Cleaning To-Do List</h2>
+                    <table class="table table-sm">
+                        <thead><tr><th>Room</th><th>Floor</th><th>Type</th><th>Date</th><th>Assigned To</th><th>Checklist</th><th>Done</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="docs.sorted(lambda t: (t.hotel_id.name, t.floor or '', t.room_id.name))" t-as="task">
+                                <td><strong t-field="task.room_id.name"/><t t-if="task.priority == '1'"> (urgent)</t></td>
+                                <td><span t-field="task.floor"/></td>
+                                <td><span t-field="task.task_type"/></td>
+                                <td><span t-field="task.date"/></td>
+                                <td><span t-field="task.user_id"/></td>
+                                <td>
+                                    <div t-foreach="task.line_ids" t-as="item">
+                                        <t t-if="item.done">[x]</t><t t-else="">[ ]</t> <span t-field="item.item_id.name"/>
+                                    </div>
+                                </td>
+                                <td style="width: 15%;"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_meals" model="ir.actions.report">
+        <field name="name">Meals to Prepare</field>
+        <field name="model">axh.meal.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">axs_hotel.report_meals</field>
+        <field name="report_file">axs_hotel.report_meals</field>
+    </record>
+
+    <template id="report_meals">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <h2>Meals to Prepare</h2>
+                        <p><span t-field="o.hotel_id.name"/>, <span t-field="o.date"/></p>
+                        <t t-set="rows" t-value="o._rows()"/>
+                        <p t-if="not rows">No meal to prepare on this date.</p>
+                        <table t-if="rows" class="table table-sm">
+                            <thead><tr><th>Meal</th><th>Served At</th><th class="text-end">Persons</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="rows" t-as="row">
+                                    <td><t t-out="row['meal']"/></td>
+                                    <td><t t-out="row['time']"/></td>
+                                    <td class="text-end"><t t-out="row['persons']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

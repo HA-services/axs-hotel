@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="axs_hotel.FrontDesk">
+        <div class="o_axh_frontdesk h-100 overflow-auto p-3">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <h2 class="me-3 mb-0">Front Desk</h2>
+                <select t-if="state.data and state.data.hotels.length > 1" class="form-select w-auto" t-on-change="onHotel">
+                    <t t-foreach="state.data.hotels" t-as="hotel" t-key="hotel.id">
+                        <option t-att-value="hotel.id" t-att-selected="hotel.id === state.hotelId"><t t-out="hotel.name"/></option>
+                    </t>
+                </select>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" t-on-click="() => this.shift(0 - state.days)" title="Previous period"><i class="fa fa-chevron-left"/></button>
+                    <button class="btn btn-secondary" t-on-click="goToday">Today</button>
+                    <button class="btn btn-secondary" t-on-click="() => this.shift(state.days)" title="Next period"><i class="fa fa-chevron-right"/></button>
+                </div>
+                <input type="date" class="form-control w-auto" t-att-value="state.dateFrom" t-on-change="onDate" aria-label="Start date"/>
+                <div class="btn-group">
+                    <t t-foreach="[7, 14, 30]" t-as="length" t-key="length">
+                        <button t-attf-class="btn {{ state.days === length ? 'btn-primary' : 'btn-secondary' }}"
+                                t-on-click="() => this.setDays(length)"><t t-out="length"/> days</button>
+                    </t>
+                </div>
+                <i t-if="state.loading" class="fa fa-circle-o-notch fa-spin ms-2" title="Loading"/>
+                <button t-if="state.data and state.data.hotel_id" class="btn btn-primary ms-auto"
+                        t-on-click="() => this.newBooking(state.data.today)">New Booking</button>
+            </div>
+
+            <t t-if="state.data and !state.data.hotel_id">
+                <div class="o_view_nocontent">
+                    <div class="o_nocontent_help">
+                        <p class="o_view_nocontent_smiling_face">No hotel yet</p>
+                        <p>Create a hotel with its room types and rooms in Configuration to see the front desk.</p>
+                    </div>
+                </div>
+            </t>
+
+            <t t-if="state.data and state.data.hotel_id">
+                <t t-set="kpi" t-value="state.data.kpi"/>
+                <div class="row g-2 mb-3 o_axh_kpis">
+                    <div class="col-6 col-md-3 col-xl"><div class="card p-2"><div class="text-muted small">Arrivals today</div><div class="fs-3 fw-bold"><t t-out="kpi.arrivals"/></div></div></div>
+                    <div class="col-6 col-md-3 col-xl"><div class="card p-2"><div class="text-muted small">Departures today</div><div class="fs-3 fw-bold"><t t-out="kpi.departures"/></div></div></div>
+                    <div class="col-6 col-md-3 col-xl"><div class="card p-2"><div class="text-muted small">In house</div><div class="fs-3 fw-bold"><t t-out="kpi.in_house"/></div></div></div>
+                    <div class="col-6 col-md-3 col-xl"><div class="card p-2"><div class="text-muted small">Free tonight</div><div class="fs-3 fw-bold"><t t-out="kpi.free_tonight"/> <span class="fs-6 text-muted">/ <t t-out="kpi.rooms"/></span></div></div></div>
+                    <div class="col-6 col-md-3 col-xl"><div class="card p-2"><div class="text-muted small">Occupancy tonight</div><div class="fs-3 fw-bold"><t t-out="kpi.occupancy"/>%</div></div></div>
+                    <div class="col-6 col-md-3 col-xl"><div class="card p-2"><div class="text-muted small">Rooms to clean</div><div class="fs-3 fw-bold"><t t-out="kpi.to_clean"/></div></div></div>
+                    <div class="col-6 col-md-3 col-xl"><div class="card p-2"><div class="text-muted small">Awaiting advance</div><div class="fs-3 fw-bold"><t t-out="kpi.waiting"/></div></div></div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-xl-9">
+                        <div class="card p-2 mb-3">
+                            <div class="o_axh_grid" t-att-style="gridStyle">
+                                <div class="o_axh_head o_axh_corner">Room</div>
+                                <t t-foreach="state.data.dates" t-as="date" t-key="date">
+                                    <t t-set="label" t-value="dayLabel(date)"/>
+                                    <div t-attf-class="o_axh_head text-center {{ date === state.data.today ? 'o_axh_today' : '' }}">
+                                        <div class="small text-muted"><t t-out="label.weekday"/></div>
+                                        <div class="fw-bold"><t t-out="label.day"/></div>
+                                    </div>
+                                </t>
+                                <t t-foreach="state.data.rooms" t-as="room" t-key="room.id">
+                                    <t t-set="row" t-value="room_index + 2"/>
+                                    <div class="o_axh_room" t-attf-style="grid-row: {{ row }}; grid-column: 1;">
+                                        <strong><t t-out="room.name"/></strong>
+                                        <i t-if="room.cleaning === 'dirty'" class="fa fa-paint-brush text-warning ms-1" title="To clean"/>
+                                        <i t-if="room.status === 'maintenance'" class="fa fa-wrench text-danger ms-1" title="Out of order"/>
+                                        <div class="small text-muted text-truncate"><t t-out="room.type"/></div>
+                                    </div>
+                                    <t t-foreach="state.data.dates" t-as="date" t-key="date">
+                                        <div t-attf-class="o_axh_cell {{ date === state.data.today ? 'o_axh_today' : '' }}"
+                                             t-attf-style="grid-row: {{ row }}; grid-column: {{ date_index + 2 }};"
+                                             t-on-click="() => this.newBooking(date)" title="New booking from this day"/>
+                                    </t>
+                                    <t t-foreach="room.stays" t-as="stay" t-key="stay.booking_id + '-' + stay.from">
+                                        <div t-attf-class="o_axh_stay o_axh_{{ stay.state }}" t-att-style="stayStyle(stay, row)"
+                                             t-on-click.stop="() => this.openBooking(stay.booking_id)"
+                                             t-att-title="stay.ref + ' - ' + stay.guest">
+                                            <t t-out="stay.guest"/>
+                                        </div>
+                                    </t>
+                                </t>
+                            </div>
+                            <div class="d-flex flex-wrap gap-3 small mt-2 text-muted">
+                                <span><span class="o_axh_dot o_axh_waiting"/> Awaiting advance</span>
+                                <span><span class="o_axh_dot o_axh_confirmed"/> Confirmed</span>
+                                <span><span class="o_axh_dot o_axh_checked_in"/> Checked in</span>
+                                <span><span class="o_axh_dot o_axh_checked_out"/> Checked out</span>
+                            </div>
+                        </div>
+                        <div t-if="state.data.unassigned.length" class="card p-2 mb-3">
+                            <h5>Stays without a room</h5>
+                            <table class="table table-sm mb-0">
+                                <tbody>
+                                    <tr t-foreach="state.data.unassigned" t-as="stay" t-key="stay.booking_id + '-' + stay.from" class="o_axh_link"
+                                        t-on-click="() => this.openBooking(stay.booking_id)">
+                                        <td><t t-out="stay.ref"/></td><td><t t-out="stay.guest"/></td><td><t t-out="stay.type"/></td>
+                                        <td><t t-out="stay.from"/> to <t t-out="stay.to"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-xl-3">
+                        <div class="card p-2 mb-3 o_axh_meals">
+                            <h5>Meals to prepare today</h5>
+                            <p t-if="!state.data.meals.length" class="text-muted mb-0">No meal plan today.</p>
+                            <table t-else="" class="table table-sm mb-0">
+                                <tbody>
+                                    <tr t-foreach="state.data.meals" t-as="meal" t-key="meal.name">
+                                        <td><t t-out="meal.name"/></td><td class="text-end fw-bold"><t t-out="meal.persons"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <t t-if="state.data.owner">
+                    <t t-set="owner" t-value="state.data.owner"/>
+                    <h4 class="mt-2">Performance for the period shown</h4>
+                    <div class="row g-2 mb-3 o_axh_owner">
+                        <div class="col-6 col-md-4 col-xl-2"><div class="card p-2"><div class="text-muted small">Stay revenue</div><div class="fs-5 fw-bold"><t t-out="money(owner.revenue)"/></div></div></div>
+                        <div class="col-6 col-md-4 col-xl-2"><div class="card p-2"><div class="text-muted small">Occupancy</div><div class="fs-5 fw-bold"><t t-out="owner.occupancy"/>%</div></div></div>
+                        <div class="col-6 col-md-4 col-xl-2"><div class="card p-2"><div class="text-muted small">Average daily rate</div><div class="fs-5 fw-bold"><t t-out="money(owner.adr)"/></div></div></div>
+                        <div class="col-6 col-md-4 col-xl-2"><div class="card p-2"><div class="text-muted small">Revenue per available room</div><div class="fs-5 fw-bold"><t t-out="money(owner.revpar)"/></div></div></div>
+                        <div class="col-6 col-md-4 col-xl-2"><div class="card p-2"><div class="text-muted small">Bookings taken / cancelled</div><div class="fs-5 fw-bold"><t t-out="owner.bookings"/> / <t t-out="owner.cancelled"/></div></div></div>
+                        <div class="col-6 col-md-4 col-xl-2"><div class="card p-2"><div class="text-muted small">Guest rating</div><div class="fs-5 fw-bold"><t t-if="owner.rating"><t t-out="owner.rating"/> / 5</t><t t-else="">No rating yet</t></div></div></div>
+                    </div>
+                    <div class="card p-2 mb-3">
+                        <h5>Trending room types</h5>
+                        <table class="table table-sm mb-0">
+                            <thead><tr><th>Room type</th><th class="text-end">Bookings</th><th class="text-end">Growth</th><th class="text-end">Occupancy</th><th class="text-end">Revenue</th><th class="text-end">Rating</th><th class="text-end">Website visits</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="owner.trending" t-as="row" t-key="row.name">
+                                    <td><t t-out="row.name"/></td>
+                                    <td class="text-end"><t t-out="row.bookings"/></td>
+                                    <td class="text-end"><t t-if="row.growth !== null"><t t-out="row.growth"/>%</t><t t-else="">new</t></td>
+                                    <td class="text-end"><t t-out="row.occupancy"/>%</td>
+                                    <td class="text-end"><t t-out="money(row.revenue)"/></td>
+                                    <td class="text-end"><t t-if="row.rating"><t t-out="row.rating"/></t><t t-else="">-</t></td>
+                                    <td class="text-end"><t t-out="row.visits"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+    <record id="mail_booking_confirmed" model="mail.template">
+        <field name="name">Hotel: Booking confirmed</field>
+        <field name="model_id" ref="model_axh_booking"/>
+        <field name="subject">Your booking {{ object.name }} is confirmed</field>
+        <field name="email_from">{{ (object.hotel_id.email or object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px; line-height: 1.6;">
+    <p>Dear <t t-out="object.partner_id.name or ''">Guest</t>,</p>
+    <p>Your booking at <t t-out="object.hotel_id.name or ''">the hotel</t> is confirmed.</p>
+    <table style="border-collapse: collapse; margin: 12px 0;">
+        <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Booking</td><td style="padding: 4px 0;"><strong t-out="object.name or ''">BK/0001</strong></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Check-in</td><td style="padding: 4px 0;"><t t-out="format_date(object.checkin_date) or ''">01/01/2027</t></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Check-out</td><td style="padding: 4px 0;"><t t-out="format_date(object.checkout_date) or ''">03/01/2027</t></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Rooms</td><td style="padding: 4px 0;"><t t-out="', '.join(object.line_ids.mapped('room_type_id.name')) or ''">Deluxe</t></td></tr>
+    </table>
+    <p>We look forward to welcoming you.</p>
+    <p>Kind regards,<br/><t t-out="object.hotel_id.name or ''">Hotel</t></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_booking_advance" model="mail.template">
+        <field name="name">Hotel: Advance payment requested</field>
+        <field name="model_id" ref="model_axh_booking"/>
+        <field name="subject">Advance payment for booking {{ object.name }}</field>
+        <field name="email_from">{{ (object.hotel_id.email or object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px; line-height: 1.6;">
+    <p>Dear <t t-out="object.partner_id.name or ''">Guest</t>,</p>
+    <p>To confirm your booking, please pay the advance of <strong t-out="format_amount(object.advance_amount, object.currency_id) or ''">100.00</strong> (invoice <t t-out="object.advance_invoice_id.name or ''">INV/0001</t>).</p>
+    <table style="border-collapse: collapse; margin: 12px 0;">
+        <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Booking</td><td style="padding: 4px 0;"><strong t-out="object.name or ''">BK/0001</strong></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Check-in</td><td style="padding: 4px 0;"><t t-out="format_date(object.checkin_date) or ''">01/01/2027</t></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Check-out</td><td style="padding: 4px 0;"><t t-out="format_date(object.checkout_date) or ''">03/01/2027</t></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Rooms</td><td style="padding: 4px 0;"><t t-out="', '.join(object.line_ids.mapped('room_type_id.name')) or ''">Deluxe</t></td></tr>
+    </table>
+    <p>Your booking is confirmed as soon as the payment is received.</p>
+    <p>Kind regards,<br/><t t-out="object.hotel_id.name or ''">Hotel</t></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_booking_checkin" model="mail.template">
+        <field name="name">Hotel: Room allotted</field>
+        <field name="model_id" ref="model_axh_booking"/>
+        <field name="subject">Welcome: your room for booking {{ object.name }}</field>
+        <field name="email_from">{{ (object.hotel_id.email or object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px; line-height: 1.6;">
+    <p>Dear <t t-out="object.partner_id.name or ''">Guest</t>,</p>
+    <p>Welcome. Your room is ready: <strong t-out="object.room_names or ''">101</strong>.</p>
+    <table style="border-collapse: collapse; margin: 12px 0;">
+        <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Booking</td><td style="padding: 4px 0;"><strong t-out="object.name or ''">BK/0001</strong></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Check-in</td><td style="padding: 4px 0;"><t t-out="format_date(object.checkin_date) or ''">01/01/2027</t></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Check-out</td><td style="padding: 4px 0;"><t t-out="format_date(object.checkout_date) or ''">03/01/2027</t></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Rooms</td><td style="padding: 4px 0;"><t t-out="', '.join(object.line_ids.mapped('room_type_id.name')) or ''">Deluxe</t></td></tr>
+    </table>
+    <p>Our front desk is available for anything you need during your stay.</p>
+    <p>Kind regards,<br/><t t-out="object.hotel_id.name or ''">Hotel</t></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_booking_cancelled" model="mail.template">
+        <field name="name">Hotel: Booking cancelled</field>
+        <field name="model_id" ref="model_axh_booking"/>
+        <field name="subject">Your booking {{ object.name }} is cancelled</field>
+        <field name="email_from">{{ (object.hotel_id.email or object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px; line-height: 1.6;">
+    <p>Dear <t t-out="object.partner_id.name or ''">Guest</t>,</p>
+    <p>Your booking <strong t-out="object.name or ''">BK/0001</strong> has been cancelled.</p>
+    <p t-if="object.cancel_reason">Reason: <t t-out="object.cancel_reason or ''">Reason</t></p>
+    <p>If this is unexpected, please contact us.</p>
+    <p>Kind regards,<br/><t t-out="object.hotel_id.name or ''">Hotel</t></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_booking_checkout" model="mail.template">
+        <field name="name">Hotel: Check-out</field>
+        <field name="model_id" ref="model_axh_booking"/>
+        <field name="subject">Thank you for staying with us ({{ object.name }})</field>
+        <field name="email_from">{{ (object.hotel_id.email or object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px; line-height: 1.6;">
+    <p>Dear <t t-out="object.partner_id.name or ''">Guest</t>,</p>
+    <p>Thank you for your stay. Your invoice total is <strong t-out="format_amount(sum(object.invoice_ids.filtered(lambda m: m.state == 'posted' and not m.axh_is_advance).mapped('amount_total')), object.currency_id) or ''">0.00</strong>.</p>
+    <p t-if="object.hotel_id.rating_request">We would value your opinion: <a t-att-href="object._rating_url()" style="color: #2563eb;">rate your stay</a>.</p>
+    <p>Kind regards,<br/><t t-out="object.hotel_id.name or ''">Hotel</t></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_booking_rating" model="mail.template">
+        <field name="name">Hotel: Rating request</field>
+        <field name="model_id" ref="model_axh_booking"/>
+        <field name="subject">How was your stay? ({{ object.name }})</field>
+        <field name="email_from">{{ (object.hotel_id.email or object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px; line-height: 1.6;">
+    <p>Dear <t t-out="object.partner_id.name or ''">Guest</t>,</p>
+    <p>We hope you enjoyed your stay at <t t-out="object.hotel_id.name or ''">the hotel</t>.</p>
+    <p><a t-att-href="object._rating_url()" style="display: inline-block; padding: 8px 16px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 4px;">Rate your stay</a></p>
+    <p>Kind regards,<br/><t t-out="object.hotel_id.name or ''">Hotel</t></p>
+</div>
+        </field>
+    </record>
+    </data>
+</odoo>
