@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_hotel" model="ir.ui.view">
+        <field name="name">res.partner.form.axs.hotel</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_axh_bookings" type="object" class="oe_stat_button" icon="bed"
+                        groups="axs_hotel.group_axh_receptionist" invisible="axh_booking_count == 0">
+                    <field name="axh_booking_count" widget="statinfo" string="Stays"/>
+                </button>
+            </div>
+            <xpath expr="//notebook" position="inside">
+                <page string="Hotel" name="axh_hotel" groups="axs_hotel.group_axh_manager">
+                    <group>
+                        <group string="Booking Agent">
+                            <field name="axh_is_agent"/>
+                            <field name="axh_commission_type" invisible="not axh_is_agent"/>
+                            <field name="axh_commission_value" invisible="not axh_is_agent"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

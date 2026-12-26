@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_reschedule_form" model="ir.ui.view">
+        <field name="name">axh.reschedule.form</field>
+        <field name="model">axh.reschedule</field>
+        <field name="arch" type="xml">
+            <form string="Reschedule Stay">
+                <field name="state" invisible="1"/>
+                <p class="text-muted">Prices are recalculated for the new nights, seasons included. Rooms must be free
+                    for the new dates.</p>
+                <group>
+                    <field name="booking_id"/>
+                    <field name="checkin_date" readonly="state == 'checked_in'"/>
+                    <field name="checkout_date"/>
+                    <field name="old_amount"/>
+                    <field name="currency_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Reschedule" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_reschedule" model="ir.actions.act_window">
+        <field name="name">Reschedule Stay</field>
+        <field name="res_model">axh.reschedule</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_room_exchange_form" model="ir.ui.view">
+        <field name="name">axh.room.exchange.form</field>
+        <field name="model">axh.room.exchange</field>
+        <field name="arch" type="xml">
+            <form string="Exchange Room">
+                <field name="hotel_id" invisible="1"/>
+                <p class="text-muted">The guest moves to the new room from the chosen night. Nights in the new room
+                    are charged at its room type price; the stay before stays as it was.</p>
+                <group>
+                    <field name="booking_id"/>
+                    <field name="line_id" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="room_id" options="{'no_create': True}"/>
+                    <field name="date"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Exchange" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_room_exchange" model="ir.actions.act_window">
+        <field name="name">Exchange Room</field>
+        <field name="res_model">axh.room.exchange</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_meal_report_form" model="ir.ui.view">
+        <field name="name">axh.meal.report.form</field>
+        <field name="model">axh.meal.report</field>
+        <field name="arch" type="xml">
+            <form string="Meals to Prepare">
+                <p class="text-muted">Breakfast is served the mornings after each night, lunch and dinner on the days
+                    of the nights, for confirmed and checked-in bookings.</p>
+                <group>
+                    <field name="hotel_id" options="{'no_create': True}"/>
+                    <field name="date"/>
+                </group>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_meal_report" model="ir.actions.act_window">
+        <field name="name">Meals to Prepare</field>
+        <field name="res_model">axh.meal.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

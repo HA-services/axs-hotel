@@ -1,0 +1,66 @@
+.o_axh_frontdesk {
+    .o_axh_grid {
+        display: grid;
+        grid-auto-rows: minmax(2.6rem, auto);
+        overflow-x: auto;
+        position: relative;
+    }
+    .o_axh_head {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        padding: 0.25rem;
+        border-bottom: 1px solid var(--border-color, #dee2e6);
+        background-color: inherit;
+    }
+    .o_axh_room {
+        padding: 0.25rem 0.5rem;
+        border-bottom: 1px solid var(--border-color, #dee2e6);
+        overflow: hidden;
+    }
+    .o_axh_cell {
+        border-bottom: 1px solid var(--border-color, #dee2e6);
+        border-left: 1px dashed var(--border-color, #e5e7eb);
+        cursor: pointer;
+        &:hover { background-color: rgba(13, 110, 253, 0.06); }
+    }
+    .o_axh_today { background-color: rgba(13, 110, 253, 0.08); }
+    .o_axh_stay {
+        z-index: 1;
+        margin: 0.3rem 0.15rem;
+        padding: 0.15rem 0.5rem;
+        border-radius: 0.35rem;
+        color: #fff;
+        font-size: 0.8rem;
+        line-height: 1.6rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        cursor: pointer;
+    }
+    .o_axh_dot {
+        display: inline-block;
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        vertical-align: middle;
+        margin-right: 0.25rem;
+    }
+    .o_axh_waiting { background-color: #d97706; }
+    .o_axh_confirmed { background-color: #2563eb; }
+    .o_axh_checked_in { background-color: #059669; }
+    .o_axh_checked_out { background-color: #6b7280; }
+    .o_axh_link { cursor: pointer; }
+}
+.o_axh_avatar img {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+@keyframes o_axh_spin {
+    to { transform: rotate(360deg); }
+}
+.o_axh_spin {
+    display: inline-block;
+    animation: o_axh_spin 1s linear infinite;
+}

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_room_type_form" model="ir.ui.view">
+        <field name="name">axh.room.type.form</field>
+        <field name="model">axh.room.type</field>
+        <field name="arch" type="xml">
+            <form string="Room Type">
+                <sheet>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Deluxe Sea View"/></h1>
+                    </div>
+                    <group>
+                        <group string="Price">
+                            <field name="hotel_id"/>
+                            <field name="list_price"/>
+                            <field name="product_id" readonly="1" invisible="not product_id"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Occupancy">
+                            <field name="base_occupancy"/>
+                            <field name="max_adults"/>
+                            <field name="max_children"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="amenity_ids" widget="many2many_tags"/>
+                        <field name="website_published" widget="boolean_toggle"/>
+                        <field name="visit_count" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Rooms" name="rooms">
+                            <field name="room_ids" context="{'default_room_type_id': id}">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="floor"/>
+                                    <field name="status"/>
+                                    <field name="cleaning_state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Shown on the website room page."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_room_type_list" model="ir.ui.view">
+        <field name="name">axh.room.type.list</field>
+        <field name="model">axh.room.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="hotel_id"/>
+                <field name="list_price"/>
+                <field name="base_occupancy"/>
+                <field name="room_count" string="Rooms"/>
+                <field name="visit_count" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_room_type" model="ir.actions.act_window">
+        <field name="name">Room Types</field>
+        <field name="res_model">axh.room.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_room_kanban" model="ir.ui.view">
+        <field name="name">axh.room.kanban</field>
+        <field name="model">axh.room</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="floor" quick_create="false" records_draggable="false">
+                <field name="cleaning_state"/>
+                <field name="status"/>
+                <field name="occupied"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <strong class="fs-4"><field name="name"/></strong>
+                                <div class="text-muted small"><field name="room_type_id"/></div>
+                            </div>
+                            <span t-if="record.status.raw_value == 'maintenance'" class="badge text-bg-dark">Out of Order</span>
+                            <span t-elif="record.occupied.raw_value" class="badge text-bg-primary">Occupied</span>
+                            <span t-else="" class="badge text-bg-success">Free</span>
+                        </div>
+                        <div class="mt-2 small">
+                            <span t-if="record.cleaning_state.raw_value == 'dirty'" class="text-warning">
+                                <i class="oi me-1" data-icon="cleaning_services" title="To clean"/>To clean</span>
+                            <span t-else="" class="text-success"><i class="oi me-1" data-icon="check" title="Clean"/>Clean</span>
+                            <span class="ms-2 text-muted"><field name="current_booking_id"/></span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_room_list" model="ir.ui.view">
+        <field name="name">axh.room.list</field>
+        <field name="model">axh.room</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="room_type_id"/>
+                <field name="hotel_id" optional="show"/>
+                <field name="floor"/>
+                <field name="status"/>
+                <field name="cleaning_state"/>
+                <field name="note" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_room_form" model="ir.ui.view">
+        <field name="name">axh.room.form</field>
+        <field name="model">axh.room</field>
+        <field name="arch" type="xml">
+            <form string="Room">
+                <header>
+                    <button name="action_mark_clean" type="object" string="Mark Clean" invisible="cleaning_state == 'clean'"/>
+                    <button name="action_mark_dirty" type="object" string="Mark To Clean" invisible="cleaning_state == 'dirty'"/>
+                    <field name="cleaning_state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. 101"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="room_type_id"/>
+                            <field name="hotel_id"/>
+                            <field name="floor"/>
+                        </group>
+                        <group>
+                            <field name="status"/>
+                            <field name="current_booking_id"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Maintenance notes"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_room_search" model="ir.ui.view">
+        <field name="name">axh.room.search</field>
+        <field name="model">axh.room</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="room_type_id"/>
+                <field name="hotel_id"/>
+                <filter name="dirty" string="To Clean" domain="[('cleaning_state', '=', 'dirty')]"/>
+                <filter name="maintenance" string="Out of Order" domain="[('status', '=', 'maintenance')]"/>
+                <filter name="group_type" string="Room Type" context="{'group_by': 'room_type_id'}"/>
+                <filter name="group_floor" string="Floor" context="{'group_by': 'floor'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_room" model="ir.actions.act_window">
+        <field name="name">Rooms</field>
+        <field name="res_model">axh.room</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your rooms</p>
+            <p>Each room belongs to a room type, which sets its price and occupancy.</p>
+        </field>
+    </record>
+</odoo>
