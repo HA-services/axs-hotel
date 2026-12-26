@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_front_desk" model="ir.actions.client">
+        <field name="name">Front Desk</field>
+        <field name="tag">axh_front_desk</field>
+    </record>
+
+    <record id="action_agents" model="ir.actions.act_window">
+        <field name="name">Booking Agents</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('axh_is_agent', '=', True)]</field>
+        <field name="context">{'default_axh_is_agent': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a booking agent</p>
+            <p>Agents earn a fixed or percentage commission on the bookings they bring, billed from the booking.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_hotel_root" name="Hotel" sequence="35" web_icon="axs_hotel,static/description/icon.png"
+              groups="group_axh_housekeeper,group_axh_service,group_axh_receptionist"/>
+    <menuitem id="menu_front_desk" name="Front Desk" parent="menu_hotel_root" sequence="1" action="action_front_desk"
+              groups="group_axh_receptionist"/>
+
+    <menuitem id="menu_bookings" name="Bookings" parent="menu_hotel_root" sequence="10" groups="group_axh_receptionist"/>
+    <menuitem id="menu_booking_all" name="Bookings" parent="menu_bookings" sequence="1" action="action_booking"/>
+    <menuitem id="menu_booking_today" name="Arrivals and Departures" parent="menu_bookings" sequence="2" action="action_booking_today"/>
+
+    <menuitem id="menu_services" name="Services" parent="menu_hotel_root" sequence="20" groups="group_axh_service"/>
+    <menuitem id="menu_booking_service" name="Charge Services" parent="menu_services" sequence="1" action="action_booking_service"/>
+    <menuitem id="menu_meal_report" name="Meals to Prepare" parent="menu_services" sequence="2" action="action_meal_report"/>
+
+    <menuitem id="menu_housekeeping" name="Housekeeping" parent="menu_hotel_root" sequence="30" groups="group_axh_housekeeper"/>
+    <menuitem id="menu_task" name="Cleaning Tasks" parent="menu_housekeeping" sequence="1" action="action_task"/>
+    <menuitem id="menu_room_status" name="Room Status" parent="menu_housekeeping" sequence="2" action="action_room"/>
+
+    <menuitem id="menu_reporting" name="Reporting" parent="menu_hotel_root" sequence="80" groups="group_axh_manager"/>
+    <menuitem id="menu_report_booking" name="Booking Analysis" parent="menu_reporting" sequence="1" action="action_booking"/>
+    <menuitem id="menu_report_stays" name="Stays Analysis" parent="menu_reporting" sequence="2" action="action_booking_line"/>
+
+    <menuitem id="menu_config" name="Configuration" parent="menu_hotel_root" sequence="90" groups="group_axh_manager"/>
+    <menuitem id="menu_config_settings" name="Settings" parent="menu_config" sequence="1" action="action_hotel_settings"/>
+    <menuitem id="menu_config_hotel" name="Hotels" parent="menu_config" sequence="10" action="action_hotel"/>
+    <menuitem id="menu_config_room_type" name="Room Types" parent="menu_config" sequence="20" action="action_room_type"/>
+    <menuitem id="menu_config_room" name="Rooms" parent="menu_config" sequence="30" action="action_room"/>
+    <menuitem id="menu_config_season" name="Seasonal Prices" parent="menu_config" sequence="40" action="action_season"/>
+    <menuitem id="menu_config_service" name="Services" parent="menu_config" sequence="50" action="action_service"/>
+    <menuitem id="menu_config_meal" name="Meal Plans" parent="menu_config" sequence="60" action="action_meal"/>
+    <menuitem id="menu_config_agent" name="Booking Agents" parent="menu_config" sequence="70" action="action_agents"/>
+    <menuitem id="menu_config_amenity" name="Amenities and Facilities" parent="menu_config" sequence="80" action="action_amenity"/>
+    <menuitem id="menu_config_cleaning" name="Cleaning Checklist" parent="menu_config" sequence="90" action="action_cleaning_item"/>
+</odoo>

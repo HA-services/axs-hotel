@@ -1,0 +1,3593 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* axs_hotel
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 01:33+0000\n"
+"PO-Revision-Date: 2026-12-26 01:33+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "%(meal)s: %(persons)s persons, %(days)s days"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking_line.py:0
+msgid "%(room)s, %(count)s nights from %(start)s"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "%(season)s requires a stay of at least %(nights)s nights."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "%(service)s on %(date)s"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking_line.py:0
+msgid "%(type)s takes at most %(count)s adults."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking_line.py:0
+msgid "%(type)s takes at most %(count)s children."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "%s is already invoiced."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.report,print_report_name:axs_hotel.action_report_booking
+msgid "'Booking - %s' % object.name"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_tasks
+msgid "(urgent)"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid ""
+"). The booking is confirmed\n"
+"                        automatically when the invoice is paid."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_rating
+msgid ", booking"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_booking_done
+msgid ", with the advance payment to make"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,body_html:axs_hotel.mail_booking_checkout
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px; line-height: 1.6;\">\n"
+"    <p>Dear <t t-out=\"object.partner_id.name or ''\">Guest</t>,</p>\n"
+"    <p>Thank you for your stay. Your invoice total is <strong t-out=\"format_amount(sum(object.invoice_ids.filtered(lambda m: m.state == 'posted' and not m.axh_is_advance).mapped('amount_total')), object.currency_id) or ''\">0.00</strong>.</p>\n"
+"    <p t-if=\"object.hotel_id.rating_request\">We would value your opinion: <a t-att-href=\"object._rating_url()\" style=\"color: #2563eb;\">rate your stay</a>.</p>\n"
+"    <p>Kind regards,<br/><t t-out=\"object.hotel_id.name or ''\">Hotel</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,body_html:axs_hotel.mail_booking_advance
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px; line-height: 1.6;\">\n"
+"    <p>Dear <t t-out=\"object.partner_id.name or ''\">Guest</t>,</p>\n"
+"    <p>To confirm your booking, please pay the advance of <strong t-out=\"format_amount(object.advance_amount, object.currency_id) or ''\">100.00</strong> (invoice <t t-out=\"object.advance_invoice_id.name or ''\">INV/0001</t>).</p>\n"
+"    <table style=\"border-collapse: collapse; margin: 12px 0;\">\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #6b7280;\">Booking</td><td style=\"padding: 4px 0;\"><strong t-out=\"object.name or ''\">BK/0001</strong></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #6b7280;\">Check-in</td><td style=\"padding: 4px 0;\"><t t-out=\"format_date(object.checkin_date) or ''\">01/01/2027</t></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #6b7280;\">Check-out</td><td style=\"padding: 4px 0;\"><t t-out=\"format_date(object.checkout_date) or ''\">03/01/2027</t></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #6b7280;\">Rooms</td><td style=\"padding: 4px 0;\"><t t-out=\"', '.join(object.line_ids.mapped('room_type_id.name')) or ''\">Deluxe</t></td></tr>\n"
+"    </table>\n"
+"    <p>Your booking is confirmed as soon as the payment is received.</p>\n"
+"    <p>Kind regards,<br/><t t-out=\"object.hotel_id.name or ''\">Hotel</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,body_html:axs_hotel.mail_booking_rating
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px; line-height: 1.6;\">\n"
+"    <p>Dear <t t-out=\"object.partner_id.name or ''\">Guest</t>,</p>\n"
+"    <p>We hope you enjoyed your stay at <t t-out=\"object.hotel_id.name or ''\">the hotel</t>.</p>\n"
+"    <p><a t-att-href=\"object._rating_url()\" style=\"display: inline-block; padding: 8px 16px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 4px;\">Rate your stay</a></p>\n"
+"    <p>Kind regards,<br/><t t-out=\"object.hotel_id.name or ''\">Hotel</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,body_html:axs_hotel.mail_booking_checkin
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px; line-height: 1.6;\">\n"
+"    <p>Dear <t t-out=\"object.partner_id.name or ''\">Guest</t>,</p>\n"
+"    <p>Welcome. Your room is ready: <strong t-out=\"object.room_names or ''\">101</strong>.</p>\n"
+"    <table style=\"border-collapse: collapse; margin: 12px 0;\">\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #6b7280;\">Booking</td><td style=\"padding: 4px 0;\"><strong t-out=\"object.name or ''\">BK/0001</strong></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #6b7280;\">Check-in</td><td style=\"padding: 4px 0;\"><t t-out=\"format_date(object.checkin_date) or ''\">01/01/2027</t></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #6b7280;\">Check-out</td><td style=\"padding: 4px 0;\"><t t-out=\"format_date(object.checkout_date) or ''\">03/01/2027</t></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #6b7280;\">Rooms</td><td style=\"padding: 4px 0;\"><t t-out=\"', '.join(object.line_ids.mapped('room_type_id.name')) or ''\">Deluxe</t></td></tr>\n"
+"    </table>\n"
+"    <p>Our front desk is available for anything you need during your stay.</p>\n"
+"    <p>Kind regards,<br/><t t-out=\"object.hotel_id.name or ''\">Hotel</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,body_html:axs_hotel.mail_booking_cancelled
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px; line-height: 1.6;\">\n"
+"    <p>Dear <t t-out=\"object.partner_id.name or ''\">Guest</t>,</p>\n"
+"    <p>Your booking <strong t-out=\"object.name or ''\">BK/0001</strong> has been cancelled.</p>\n"
+"    <p t-if=\"object.cancel_reason\">Reason: <t t-out=\"object.cancel_reason or ''\">Reason</t></p>\n"
+"    <p>If this is unexpected, please contact us.</p>\n"
+"    <p>Kind regards,<br/><t t-out=\"object.hotel_id.name or ''\">Hotel</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,body_html:axs_hotel.mail_booking_confirmed
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px; line-height: 1.6;\">\n"
+"    <p>Dear <t t-out=\"object.partner_id.name or ''\">Guest</t>,</p>\n"
+"    <p>Your booking at <t t-out=\"object.hotel_id.name or ''\">the hotel</t> is confirmed.</p>\n"
+"    <table style=\"border-collapse: collapse; margin: 12px 0;\">\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #6b7280;\">Booking</td><td style=\"padding: 4px 0;\"><strong t-out=\"object.name or ''\">BK/0001</strong></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #6b7280;\">Check-in</td><td style=\"padding: 4px 0;\"><t t-out=\"format_date(object.checkin_date) or ''\">01/01/2027</t></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #6b7280;\">Check-out</td><td style=\"padding: 4px 0;\"><t t-out=\"format_date(object.checkout_date) or ''\">03/01/2027</t></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #6b7280;\">Rooms</td><td style=\"padding: 4px 0;\"><t t-out=\"', '.join(object.line_ids.mapped('room_type_id.name')) or ''\">Deluxe</t></td></tr>\n"
+"    </table>\n"
+"    <p>We look forward to welcoming you.</p>\n"
+"    <p>Kind regards,<br/><t t-out=\"object.hotel_id.name or ''\">Hotel</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_kanban
+msgid "<i class=\"fa fa-bed me-1\" title=\"Rooms\"/>"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_kanban
+msgid "<i class=\"fa fa-calendar me-1\" title=\"Stay\"/>"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_kanban
+msgid "<i class=\"fa fa-check me-1\" title=\"Clean\"/>Clean"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_kanban
+msgid "<i class=\"fa fa-moon-o me-1\" title=\"Nights\"/>"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_kanban
+msgid "<i class=\"fa fa-paint-brush me-1\" title=\"To clean\"/>To clean"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "<span class=\"mx-1\">to</span>"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "<strong>Guest</strong>"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "<strong>Hotel</strong>"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "<strong>Notes: </strong>"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "A booking that has checked in cannot be cancelled."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/res_partner.py:0
+msgid "A commission is between 0 and 100 percent, or a positive fixed amount."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_season
+msgid ""
+"A fixed night price or a percentage change for some dates, optionally for some room types only, with a\n"
+"                minimum stay."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/season.py:0
+msgid "A fixed season price cannot be negative."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.constraint,message:axs_hotel.constraint_axh_booking_meal_persons
+msgid "A meal plan is for at least one person."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.constraint,message:axs_hotel.constraint_axh_booking_line_dates
+msgid "A room is booked for at least one night."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/room.py:0
+msgid "A room type takes at least one adult."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/season.py:0
+msgid "A season cannot reduce the price by 100 percent or more."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__message_needaction
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__message_needaction
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__active
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__active
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__active
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__active
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__active
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__active
+msgid "Active"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__activity_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__activity_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__activity_exception_decoration
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__activity_exception_decoration
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__activity_state
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__activity_state
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__activity_type_icon
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__activity_type_icon
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_agents
+msgid "Add a booking agent"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_season
+msgid "Add a season"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_service
+msgid "Add a service"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Add at least one room to %s."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_hotel
+msgid "Add your first hotel"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_room
+msgid "Add your rooms"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__user_id
+msgid "Added By"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__partner_id
+msgid "Address"
+msgstr ""
+
+#. module: axs_hotel
+#: model:res.groups,comment:axs_hotel.group_axh_service
+msgid ""
+"Adds laundry, dining, transport and other services to bookings and prints "
+"the meal report."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__adjust_type
+msgid "Adjust Type"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking_guest__category__adult
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_extra_charge__category__adult
+msgid "Adult"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__adults
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__adults
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "Adults"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__advance_invoice_id
+msgid "Advance Invoice"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__advance_paid
+msgid "Advance Paid"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__advance_percent
+msgid "Advance Payment (%)"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__mail_advance
+msgid "Advance Payment Email"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__advance_amount
+msgid "Advance Required"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Advance not paid in time"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Advance paid with %s"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Advance payment for booking %s"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,subject:axs_hotel.mail_booking_advance
+msgid "Advance payment for booking {{ object.name }}"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Advance payment received."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "Advance required"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__agent_id
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+msgid "Agent"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_agents
+msgid ""
+"Agents earn a fixed or percentage commission on the bookings they bring, "
+"billed from the booking."
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.amenity,name:axs_hotel.amenity_ac
+msgid "Air Conditioning"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__amenity_ids
+msgid "Amenities"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_amenity
+#: model:ir.ui.menu,name:axs_hotel.menu_config_amenity
+msgid "Amenities and Facilities"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_amenity
+msgid "Amenity or Facility"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__amount
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__amount
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__amount
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_extra_charge__amount
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_line_list
+msgid "Amount"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+msgid "Arrival and Departure"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_booking_today
+#: model:ir.ui.menu,name:axs_hotel.menu_booking_today
+msgid "Arrivals and Departures"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Arrivals today"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+msgid "Arriving Today"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Ask for a Rating"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__rating_request
+msgid "Ask for a Rating at Check-out"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Assign Rooms"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__auto_assign_room
+msgid "Assign Rooms on Confirmation"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__user_id
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_tasks
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_task_search
+msgid "Assigned To"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_hotel__housekeeping_mode__checkout
+msgid "At check-out"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__message_attachment_count
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__message_attachment_count
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__partner_image
+msgid "Avatar 128"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Average daily rate"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking__state__waiting
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+msgid "Awaiting Advance"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Awaiting advance"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_res_config_settings__axh_crm_installed
+msgid "Axh Crm Installed"
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.amenity,name:axs_hotel.amenity_bath
+msgid "Bathtub"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_booking__amount_untaxed
+#: model:ir.model.fields,help:axs_hotel.field_axh_reschedule__old_amount
+msgid "Before taxes. The taxes of the products apply on the invoice."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Bill Agent Commission"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__block_early_checkin
+msgid "Block Check-in Before Time"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__website_published
+msgid "Bookable on the Website"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_booking_line
+msgid "Booked Room"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__booking_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__booking_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__booking_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__booking_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__booking_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_reschedule__booking_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_exchange__booking_id
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Booking"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_account_bank_statement_line__axh_is_advance
+#: model:ir.model.fields,field_description:axs_hotel.field_account_move__axh_is_advance
+#: model:product.template,name:axs_hotel.product_advance_product_template
+msgid "Booking Advance"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_res_partner__axh_is_agent
+#: model:ir.model.fields,field_description:axs_hotel.field_res_users__axh_is_agent
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_partner_form_hotel
+msgid "Booking Agent"
+msgstr ""
+
+#. module: axs_hotel
+#: model:product.template,name:axs_hotel.product_commission_product_template
+msgid "Booking Agent Commission"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_agents
+#: model:ir.ui.menu,name:axs_hotel.menu_config_agent
+msgid "Booking Agents"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.ui.menu,name:axs_hotel.menu_report_booking
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_pivot
+msgid "Booking Analysis"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.report,name:axs_hotel.action_report_booking
+msgid "Booking Confirmation"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__booking_count
+msgid "Booking Count"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_booking_guest
+msgid "Booking Guest"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+msgid "Booking Policies"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.res_config_settings_view_form
+msgid "Booking Requests to CRM"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Booking request %(ref)s: %(type)s, %(start)s to %(end)s"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Booking request received from the website."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+#: model:ir.actions.act_window,name:axs_hotel.action_booking
+#: model:ir.ui.menu,name:axs_hotel.menu_booking_all
+#: model:ir.ui.menu,name:axs_hotel.menu_bookings
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_calendar
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_graph
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_list
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+msgid "Bookings"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Bookings taken / cancelled"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__advance_deadline_hours
+msgid ""
+"Bookings waiting for their advance are cancelled after this number of hours."
+" 0 means never."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_meal__meal_time__breakfast
+msgid "Breakfast"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_meal_report_form
+msgid ""
+"Breakfast is served the mornings after each night, lunch and dinner on the days\n"
+"                    of the nights, for confirmed and checked-in bookings."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_res_config_settings__module_crm
+msgid "CRM"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_meal_report_form
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_reschedule_form
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_exchange_form
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_task_form
+msgid "Cancel"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Cancel Booking"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__cancel_reason
+msgid "Cancel Reason"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__advance_deadline_hours
+msgid "Cancel Unpaid After (hours)"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid ""
+"Cancel this booking? The guest is notified when cancellation emails are on."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__mail_cancel
+msgid "Cancellation Email"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking__state__cancel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_housekeeping_task__state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__category
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__category
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_extra_charge__category
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__category
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_service_search
+msgid "Category"
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.cleaning.item,name:axs_hotel.cleaning_bed
+msgid "Change bed linen"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_season__adjust_type__percent
+msgid "Change of the base price (%)"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_booking_service
+#: model:ir.ui.menu,name:axs_hotel.menu_booking_service
+msgid "Charge Services"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_extra_charge__charge_type
+msgid "Charge Type"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_booking_service
+msgid "Charge a service to a guest"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+msgid ""
+"Charged per night for each guest above the guests included in the\n"
+"                                room type. Guests are counted adults first, then teenagers, children and infants."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Check In"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Check Out"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotels
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_room_type
+msgid "Check availability"
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.cleaning.item,name:axs_hotel.cleaning_minibar
+msgid "Check minibar"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__checkin_date
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "Check-in"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+msgid "Check-in Month"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__checkin_time
+msgid "Check-in Time"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/hotel.py:0
+msgid "Check-in and check-out times must be between 00:00 and 23:59."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.res_config_settings_view_form
+msgid ""
+"Check-in times, advance payments, room assignment, invoicing, documents, "
+"housekeeping, extra guest charges and emails are set on each hotel."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "Check-in:"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__checkout_date
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "Check-out"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_housekeeping_task__task_type__checkout
+msgid "Check-out Cleaning"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__mail_checkout
+msgid "Check-out Email"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__checkout_time
+msgid "Check-out Time"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/wizard/reschedule.py:0
+#: model:ir.model.constraint,message:axs_hotel.constraint_axh_booking_dates
+msgid "Check-out must be after check-in."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "Check-out:"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking__state__checked_in
+msgid "Checked In"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__checked_in_at
+msgid "Checked In At"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking__state__checked_out
+msgid "Checked Out"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__checked_out_at
+msgid "Checked Out At"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Checked in"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Checked out"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__line_ids
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_tasks
+msgid "Checklist"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking_guest__category__child
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_extra_charge__category__child
+msgid "Child"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__children
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__children
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "Children"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/wizard/room_exchange.py:0
+msgid "Choose another room."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_booking
+msgid ""
+"Choose the guest, the dates and the rooms. Confirm the booking, check the guest in on arrival and\n"
+"                check out at departure: the invoice follows."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__city
+msgid "City"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_room__cleaning_state__clean
+msgid "Clean"
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.cleaning.item,name:axs_hotel.cleaning_bathroom
+msgid "Clean bathroom"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_cleaning_item
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__cleaning_item_ids
+#: model:ir.ui.menu,name:axs_hotel.menu_config_cleaning
+msgid "Cleaning Checklist"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_cleaning_item
+msgid "Cleaning Checklist Item"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__cleaning_state
+msgid "Cleaning State"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_task_form
+msgid "Cleaning Task"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_task
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__housekeeping_mode
+#: model:ir.ui.menu,name:axs_hotel.menu_task
+msgid "Cleaning Tasks"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.report,name:axs_hotel.action_report_tasks
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_tasks
+msgid "Cleaning To-Do List"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/wizard/reschedule.py:0
+msgid "Closed bookings cannot be rescheduled."
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.amenity,name:axs_hotel.amenity_coffee
+msgid "Coffee Machine"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_res_partner__axh_commission_value
+#: model:ir.model.fields,field_description:axs_hotel.field_res_users__axh_commission_value
+msgid "Commission"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__commission_amount
+msgid "Commission Amount"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__commission_bill_id
+msgid "Commission Bill"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_res_partner__axh_commission_type
+#: model:ir.model.fields,field_description:axs_hotel.field_res_users__axh_commission_type
+msgid "Commission Type"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Commission for booking %s"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__company_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__company_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__company_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__company_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__company_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__company_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__company_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__company_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__company_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__company_id
+msgid "Company"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.ui.menu,name:axs_hotel.menu_config
+msgid "Configuration"
+msgstr ""
+
+#. module: axs_hotel
+#: model:res.groups,comment:axs_hotel.group_axh_manager
+msgid ""
+"Configures hotels, rooms, prices and services, sees the owner dashboard and "
+"bills agents."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Confirm"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Confirm Without Advance"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+msgid "Confirmation"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__mail_confirm
+msgid "Confirmation Email"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking__state__confirmed
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+msgid "Confirmed"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_line_search
+msgid "Confirmed and Later"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Confirmed without the advance payment by %s."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__partner_id
+msgid "Contact used for the address and phone of the hotel."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Create Invoice"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid ""
+"Create a hotel with its room types and rooms in Configuration to see the "
+"front desk."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.res_config_settings_view_form
+msgid "Create opportunities from booking requests"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_booking
+msgid "Create the first booking"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_amenity__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_cleaning_item__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_extra_charge__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_line__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal_report__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_reschedule__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_exchange__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__create_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_amenity__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_cleaning_item__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_extra_charge__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_line__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal_report__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_reschedule__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_exchange__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__create_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__currency_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__currency_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__currency_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__currency_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__currency_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_reschedule__currency_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__current_booking_id
+msgid "Current Booking"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_exchange__line_id
+msgid "Current Room"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_reschedule__old_amount
+msgid "Current Total"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_housekeeping_task__task_type__daily
+msgid "Daily Cleaning"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal_report__date
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_tasks
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_service_search
+msgid "Date"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "Dates"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__days
+msgid "Days"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Departures today"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__description
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__description
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_type_form
+msgid "Description"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_service__category__dining
+msgid "Dining"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_meal__meal_time__dinner
+msgid "Dinner"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__discount
+msgid "Discount (%)"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_amenity__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_cleaning_item__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_extra_charge__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_line__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal_report__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_reschedule__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_exchange__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__display_name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__document
+msgid "Document"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__document_name
+msgid "Document Name"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__id_number
+msgid "Document Number"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__id_type
+msgid "Document Type"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_line__done
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_housekeeping_task__state__done
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_tasks
+msgid "Done"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__done_at
+msgid "Done At"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/housekeeping.py:0
+msgid "Done tasks cannot be cancelled."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking__state__draft
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+msgid "Draft"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking_guest__id_type__driving
+msgid "Driving Licence"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.res_config_settings_view_form
+msgid ""
+"Each booking request from the website also creates an opportunity in CRM."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_room
+msgid "Each room belongs to a room type, which sets its price and occupancy."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__require_documents
+msgid "Each room needs a guest with an identity document before check-in."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.constraint,message:axs_hotel.constraint_axh_booking_line_guests
+msgid "Each room needs at least one adult."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Early check-out: departure moved from %(old)s to %(new)s."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__email
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__email
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "Email"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+msgid "Emails"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_service__hotel_id
+msgid "Empty means all hotels."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_season__room_type_ids
+msgid "Empty means all room types."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_hotel__housekeeping_mode__both
+msgid "Every day and at check-out"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_hotel__housekeeping_mode__daily
+msgid "Every day for occupied rooms"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_exchange_form
+msgid "Exchange"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_room_exchange
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_exchange_form
+msgid "Exchange Room"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_room_exchange
+msgid "Exchange a Room"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_extra_charge
+msgid "Extra Guest Charge"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__extra_charge_ids
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+msgid "Extra Guest Charges"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__amount_extra
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__amount_extra
+msgid "Extra Guests"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking_line.py:0
+msgid "Extra guest (%(category)s), %(room)s"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Extra guests"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__amenity_ids
+msgid "Facilities"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_room_exchange__date
+msgid ""
+"First night in the new room. The new room type price applies from this "
+"night."
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.amenity,name:axs_hotel.facility_gym
+msgid "Fitness Room"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__res_partner__axh_commission_type__fixed
+msgid "Fixed per booking"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_extra_charge__charge_type__fixed
+msgid "Fixed per night"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_season__adjust_type__fixed
+msgid "Fixed price per night"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.res_config_settings_view_form
+msgid ""
+"Fixed prices or percentage changes per night for some dates and room types, "
+"with minimum stays."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__floor
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__floor
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_tasks
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_search
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_task_kanban
+msgid "Floor"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__message_follower_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__message_follower_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__message_partner_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__message_partner_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_amenity__icon
+msgid "Font Awesome icon class, for example fa-wifi."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_booking__activity_type_icon
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__activity_type_icon
+#: model:ir.model.fields,help:axs_hotel.field_axh_housekeeping_task__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_kanban
+msgid "Free"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__auto_assign_room
+msgid ""
+"Free rooms of the booked type are assigned automatically when the booking is"
+" confirmed."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Free tonight"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__date_from
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_exchange__date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__date_from
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_room_type
+msgid "From"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+msgid "From the Website"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+#: model:ir.actions.client,name:axs_hotel.action_front_desk
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking__source__backend
+#: model:ir.ui.menu,name:axs_hotel.menu_front_desk
+msgid "Front Desk"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "Full name"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "Fully booked for these dates"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Growth"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__partner_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__partner_id
+msgid "Guest"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Guest Rating"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Guest rating"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Guest rating: %(value)s/5. %(comment)s"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "Guest signature: ______________________________"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__guest_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__guest_ids
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Guests"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__base_occupancy
+msgid "Guests Included"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_room_type__base_occupancy
+msgid ""
+"Guests included in the night price. Extra guests are charged by category."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/room.py:0
+msgid "Guests included must be between 1 and the maximum occupancy."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__has_message
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__has_message
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__hotel_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__hotel_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_extra_charge__hotel_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__hotel_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__hotel_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal_report__hotel_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__hotel_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_exchange__hotel_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__hotel_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__hotel_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__hotel_id
+#: model:ir.module.category,name:axs_hotel.module_category_hotel
+#: model:ir.ui.menu,name:axs_hotel.menu_hotel_root
+#: model_terms:ir.ui.view,arch_db:axs_hotel.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_line_search
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_partner_form_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_task_search
+msgid "Hotel"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_booking
+#: model:ir.model.fields,field_description:axs_hotel.field_account_bank_statement_line__axh_booking_id
+#: model:ir.model.fields,field_description:axs_hotel.field_account_move__axh_booking_id
+msgid "Hotel Booking"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_amenity__kind__hotel
+msgid "Hotel Facility"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_dashboard
+msgid "Hotel Front Desk Dashboard"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_service
+msgid "Hotel Service"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,name:axs_hotel.mail_booking_advance
+msgid "Hotel: Advance payment requested"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,name:axs_hotel.mail_booking_cancelled
+msgid "Hotel: Booking cancelled"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,name:axs_hotel.mail_booking_confirmed
+msgid "Hotel: Booking confirmed"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,name:axs_hotel.mail_booking_checkout
+msgid "Hotel: Check-out"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,name:axs_hotel.mail_booking_rating
+msgid "Hotel: Rating request"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,name:axs_hotel.mail_booking_checkin
+msgid "Hotel: Room allotted"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.server,name:axs_hotel.cron_cancel_unpaid_ir_actions_server
+msgid "Hotel: cancel bookings with an unpaid advance"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.server,name:axs_hotel.cron_daily_housekeeping_ir_actions_server
+msgid "Hotel: daily cleaning tasks"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_hotel
+#: model:ir.ui.menu,name:axs_hotel.menu_config_hotel
+#: model:website.menu,name:axs_hotel.menu_website_hotels
+#: model_terms:ir.ui.view,arch_db:axs_hotel.res_config_settings_view_form
+msgid "Hotels"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.res_config_settings_view_form
+msgid "Hotels and Policies"
+msgstr ""
+
+#. module: axs_hotel
+#: model:res.groups,name:axs_hotel.group_axh_housekeeper
+msgid "Housekeeper"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.ui.menu,name:axs_hotel.menu_housekeeping
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+msgid "Housekeeping"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_housekeeping_line
+msgid "Housekeeping Checklist Line"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_housekeeping_task
+msgid "Housekeeping Task"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__housekeeper_ids
+msgid "Housekeeping Team"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,subject:axs_hotel.mail_booking_rating
+msgid "How was your stay? ({{ object.name }})"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_amenity__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_cleaning_item__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_extra_charge__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_line__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal_report__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_reschedule__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_exchange__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__id
+msgid "ID"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_amenity__icon
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__activity_exception_icon
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__activity_exception_icon
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_booking__activity_exception_icon
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__activity_exception_icon
+#: model:ir.model.fields,help:axs_hotel.field_axh_housekeeping_task__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking_guest__id_type__id_card
+msgid "Identity Card"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_booking__message_needaction
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__message_needaction
+#: model:ir.model.fields,help:axs_hotel.field_axh_housekeeping_task__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_booking__message_has_error
+#: model:ir.model.fields,help:axs_hotel.field_axh_booking__message_has_sms_error
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__message_has_error
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__message_has_sms_error
+#: model:ir.model.fields,help:axs_hotel.field_axh_housekeeping_task__message_has_error
+#: model:ir.model.fields,help:axs_hotel.field_axh_housekeeping_task__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__image_1920
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__image_1920
+msgid "Image"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__image_1024
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__image_1024
+msgid "Image 1024"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__image_128
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__image_128
+msgid "Image 128"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__image_256
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__image_256
+msgid "Image 256"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__image_512
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__image_512
+msgid "Image 512"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+msgid "In House"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_housekeeping_task__state__in_progress
+msgid "In Progress"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_room__status__available
+msgid "In Service"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "In house"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking_guest__category__infant
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_extra_charge__category__infant
+msgid "Infant"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__infants
+msgid "Infants"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__invoice_count
+msgid "Invoice Count"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__auto_invoice
+msgid "Invoice at Check-out"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__invoiced
+msgid "Invoiced"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__invoice_ids
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Invoices"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__product_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__product_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__product_id
+msgid "Invoicing Product"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__message_is_follower
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__message_is_follower
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_line__item_id
+msgid "Item"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_amenity__kind
+msgid "Kind"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_amenity__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_cleaning_item__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_extra_charge__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_line__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal_report__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_reschedule__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_exchange__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__write_uid
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_amenity__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_cleaning_item__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_extra_charge__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_line__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal_report__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_reschedule__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_exchange__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__write_date
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_season__date_to
+msgid "Last night included in the season."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_service__category__laundry
+msgid "Laundry"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_service
+msgid ""
+"Laundry, dining, transport or anything guests buy during their stay. Services charged to a booking are\n"
+"                added to its invoice."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+msgid "Leaving Today"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Loading"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_meal__meal_time__lunch
+msgid "Lunch"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_form
+msgid "Maintenance notes"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__manager_id
+#: model:res.groups,name:axs_hotel.group_axh_manager
+msgid "Manager"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_hotel__housekeeping_mode__manual
+msgid "Manually"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_form
+msgid "Mark Clean"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_task_form
+msgid "Mark Done"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_form
+msgid "Mark To Clean"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__max_adults
+msgid "Maximum Adults"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__max_children
+msgid "Maximum Children"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__meal_id
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_meals
+msgid "Meal"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_meal
+msgid "Meal Plan"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_booking_meal
+msgid "Meal Plan of a Booking"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_meal
+#: model:ir.ui.menu,name:axs_hotel.menu_config_meal
+msgid "Meal Plans"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_meal_report
+msgid "Meal Preparation Report"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__meal_time
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__meal_time
+msgid "Meal Time"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__meal_ids
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Meals"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__amount_meals
+msgid "Meals Amount"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_meal_report
+#: model:ir.actions.report,name:axs_hotel.action_report_meals
+#: model:ir.ui.menu,name:axs_hotel.menu_meal_report
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_meals
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_meal_report_form
+msgid "Meals to Prepare"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Meals to prepare today"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__message_has_error
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__message_has_error
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__message_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__message_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__min_nights
+msgid "Minimum Stay (nights)"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__my_activity_date_deadline
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__my_activity_date_deadline
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_task_search
+msgid "My Tasks"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_amenity__name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_cleaning_item__name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__name
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__name
+msgid "Name"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__nationality_id
+msgid "Nationality"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "New Booking"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_reschedule__checkin_date
+msgid "New Check-in"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_reschedule__checkout_date
+msgid "New Check-out"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_exchange__room_id
+msgid "New Room"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "New booking from this day"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__activity_calendar_event_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__activity_calendar_event_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__activity_date_deadline
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__activity_date_deadline
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__activity_summary
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__activity_summary
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__activity_type_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__activity_type_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Next period"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "Night"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "Nightly rates"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__nights
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__nights
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_line_list
+msgid "Nights"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_task
+msgid "No cleaning task"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "No free %(type)s room from %(start)s to %(end)s."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotels
+msgid "No hotel is open for online booking yet."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "No hotel yet"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "No meal plan today."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_meals
+msgid "No meal to prepare on this date."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "No opportunity is linked to this booking."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "No rating yet"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "No room type takes this number of guests."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_housekeeping_task__priority__0
+msgid "Normal"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+msgid "Not Cancelled"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking_line.py:0
+msgid "Not enough %(type)s rooms between %(start)s and %(end)s."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__note
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__note
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__note
+msgid "Note"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__note
+msgid "Notes"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Notes and Rating"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__message_needaction_counter
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__message_needaction_counter
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__message_has_error_counter
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__message_has_error_counter
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_booking__message_needaction_counter
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__message_needaction_counter
+#: model:ir.model.fields,help:axs_hotel.field_axh_housekeeping_task__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_booking__message_has_error_counter
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__message_has_error_counter
+#: model:ir.model.fields,help:axs_hotel.field_axh_housekeeping_task__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_type_form
+msgid "Occupancy"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Occupancy tonight"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__occupied
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_kanban
+msgid "Occupied"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__website_published
+msgid "On the Website"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.constraint,message:axs_hotel.constraint_axh_extra_charge_category_unique
+msgid "One rule per guest category and hotel."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Only cancelled, waiting or confirmed bookings can be reset to draft."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Only checked-in bookings can be checked out."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Only confirmed bookings can be checked in."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Only confirmed, checked-in or checked-out bookings can be invoiced."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Only draft bookings can be confirmed."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Only draft or cancelled bookings can be deleted."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Only hotel managers can confirm a booking without its advance payment."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_task_search
+msgid "Open"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__lead_ref
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Opportunity"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking_guest__id_type__other
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_housekeeping_task__task_type__manual
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_service__category__other
+msgid "Other"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotels
+msgid "Our Hotels"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_room__status__maintenance
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_kanban
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_search
+msgid "Out of Order"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Out of order"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_room__status
+msgid "Out of order rooms are never offered or assigned."
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.amenity,name:axs_hotel.facility_parking
+msgid "Parking"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking_guest__id_type__passport
+msgid "Passport"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__res_partner__axh_commission_type__percent
+msgid "Percent of the booking"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_extra_charge__charge_type__percent
+msgid "Percent of the night price"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Performance for the period shown"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__persons
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_meals
+msgid "Persons"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__phone
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__phone
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "Phone"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_booking_service
+msgid "Pick the booking of a guest in house, the service and the quantity."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "Please enter your name, a valid email and dates from today."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Previous period"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_service__price
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_type_form
+msgid "Price"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__list_price
+msgid "Price per Night"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__price_unit
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_meal__price
+msgid "Price per Person"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_season__value
+msgid "Price per night, or percentage added (negative for a discount)."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_reschedule_form
+msgid ""
+"Prices are recalculated for the new nights, seasons included. Rooms must be free\n"
+"                    for the new dates."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_meal_report_form
+msgid "Print"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Print Confirmation"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__priority
+msgid "Priority"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__progress
+msgid "Progress"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_meal__quantity
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_rating
+msgid "Rate your stay"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+msgid "Rated"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__rating
+msgid "Rating"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__rating_comment
+msgid "Rating Comment"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__rating_date
+msgid "Rating Date"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__rating_token
+msgid "Rating Token"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Ratings are accepted after check-out."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Ratings are requested after check-out."
+msgstr ""
+
+#. module: axs_hotel
+#: model:res.groups,name:axs_hotel.group_axh_receptionist
+msgid "Receptionist"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__name
+msgid "Reference"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_task_form
+msgid "Remarks for the front desk or maintenance"
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.cleaning.item,name:axs_hotel.cleaning_towels
+msgid "Replace towels"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.ui.menu,name:axs_hotel.menu_reporting
+msgid "Reporting"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "Request booking"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__require_documents
+msgid "Require Guest Documents"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_reschedule_form
+msgid "Reschedule"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_reschedule
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_reschedule_form
+msgid "Reschedule Stay"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_reschedule
+msgid "Reschedule a Stay"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__activity_user_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__activity_user_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.amenity,name:axs_hotel.facility_restaurant
+msgid "Restaurant"
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.cleaning.item,name:axs_hotel.cleaning_amenities
+msgid "Restock amenities"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Revenue"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Revenue per available room"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+#: model:ir.model,name:axs_hotel.model_axh_room
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_guest__line_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__room_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__room_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__name
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_tasks
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_form
+msgid "Room"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking_line.py:0
+msgid "Room %(room)s (%(type)s)"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking_line.py:0
+msgid "Room %(room)s is already booked by %(other)s on these dates."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking_line.py:0
+msgid "Room %s"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/room.py:0
+msgid "Room %s already exists in this hotel."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking_line.py:0
+msgid "Room %s is booked twice in this booking."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/wizard/room_exchange.py:0
+msgid "Room %s is not free for the rest of the stay."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Room %s is out of order."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Room %s needs a guest with an identity document before check-in."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__mail_checkin
+msgid "Room Allotment Email"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_amenity__kind__room
+msgid "Room Amenity"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__amount_room
+msgid "Room Amount"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__room_count
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__room_count
+msgid "Room Count"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.ui.menu,name:axs_hotel.menu_room_status
+msgid "Room Status"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_room_type
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__room_type_id
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__room_type_id
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_line_search
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_search
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_type_form
+msgid "Room Type"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_room_type
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__room_type_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__room_type_ids
+#: model:ir.ui.menu,name:axs_hotel.menu_config_room_type
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+msgid "Room Types"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/wizard/room_exchange.py:0
+msgid "Room exchanged from %(old)s to %(new)s from %(date)s."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.constraint,message:axs_hotel.constraint_axh_room_name_unique
+msgid "Room numbers must be unique per room type."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Room type"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_room
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__line_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__room_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__room_ids
+#: model:ir.ui.menu,name:axs_hotel.menu_config_room
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_list
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_list
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_type_form
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_type_list
+msgid "Rooms"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__amount_rooms
+msgid "Rooms Amount"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__room_names
+msgid "Rooms Assigned"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "Rooms are allotted from %02d:%02d."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/wizard/room_exchange.py:0
+msgid "Rooms are exchanged on confirmed or checked-in bookings."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__block_early_checkin
+msgid "Rooms can only be allotted from the check-in time of the arrival day."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Rooms to clean"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__message_has_sms_error
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__message_has_sms_error
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "Search"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "Season"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_season
+msgid "Seasonal Price"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_season
+#: model:ir.ui.menu,name:axs_hotel.menu_config_season
+#: model_terms:ir.ui.view,arch_db:axs_hotel.res_config_settings_view_form
+msgid "Seasonal Prices"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.res_config_settings_view_form
+msgid "Seasons"
+msgstr ""
+
+#. module: axs_hotel
+#: model:res.groups,comment:axs_hotel.group_axh_housekeeper
+msgid ""
+"Sees the rooms and works on the cleaning tasks assigned to them or to "
+"nobody."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_rating
+msgid "Send"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_amenity__sequence
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_cleaning_item__sequence
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__sequence
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_line__sequence
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__sequence
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_meals
+msgid "Served At"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__service_id
+msgid "Service"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model,name:axs_hotel.model_axh_booking_service
+msgid "Service Charged to a Booking"
+msgstr ""
+
+#. module: axs_hotel
+#: model:res.groups,name:axs_hotel.group_axh_service
+msgid "Service Staff"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_room_type__product_id
+msgid "Service product used on invoices; its taxes and income account apply."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_service
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__service_ids
+#: model:ir.ui.menu,name:axs_hotel.menu_config_service
+#: model:ir.ui.menu,name:axs_hotel.menu_services
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Services"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__amount_services
+msgid "Services Amount"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking_line.py:0
+msgid "Services cannot be changed on a closed or invoiced booking."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_hotel
+msgid ""
+"Set its check-in and check-out times, booking policies, extra guest charges and housekeeping, then\n"
+"                add room types and rooms."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_hotel_settings
+#: model:ir.ui.menu,name:axs_hotel.menu_config_settings
+msgid "Settings"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__advance_percent
+msgid ""
+"Share of the booking total to be paid before confirmation. 0 means none."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+msgid "Shown on the website hotel page."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_type_form
+msgid "Shown on the website room page."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_room_type
+msgid "Sleeps up to"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__source
+msgid "Source"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_service__category__spa
+msgid "Spa and Wellness"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "Special requests"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Special requests, arrival time, preferences..."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_task_form
+msgid "Start"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Start date"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__state
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__state
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__state
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_reschedule__state
+msgid "State"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room__status
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_search
+msgid "Status"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_booking__activity_state
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__activity_state
+#: model:ir.model.fields,help:axs_hotel.field_axh_housekeeping_task__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "Status:"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Stay"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/wizard/reschedule.py:0
+msgid ""
+"Stay rescheduled from %(old_in)s - %(old_out)s to %(new_in)s - %(new_out)s. "
+"Total before taxes: %(old)s to %(new)s."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Stay revenue"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_res_partner__axh_booking_count
+#: model:ir.model.fields,field_description:axs_hotel.field_res_users__axh_booking_count
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_line_list
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_line_pivot
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_partner_form_hotel
+msgid "Stays"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.actions.act_window,name:axs_hotel.action_booking_line
+#: model:ir.ui.menu,name:axs_hotel.menu_report_stays
+msgid "Stays Analysis"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Stays without a room"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__street
+msgid "Street"
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.amenity,name:axs_hotel.facility_pool
+msgid "Swimming Pool"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__user_id
+msgid "Taken By"
+msgstr ""
+
+#. module: axs_hotel
+#: model:res.groups,comment:axs_hotel.group_axh_receptionist
+msgid ""
+"Takes bookings, checks guests in and out, exchanges rooms and invoices "
+"stays."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_line__task_id
+msgid "Task"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.actions.act_window,help:axs_hotel.action_task
+msgid ""
+"Tasks are created every day for occupied rooms and at check-out, depending on each hotel's\n"
+"                housekeeping setting. You can also add one manually."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking_guest__category__teen
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_extra_charge__category__teen
+msgid "Teenager"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__teens
+msgid "Teenagers"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_room_type__max_children
+msgid "Teenagers, children and infants together."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_booking__children
+msgid "Teenagers, children and infants."
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.amenity,name:axs_hotel.amenity_tv
+msgid "Television"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_rating
+msgid "Tell us about your stay (optional)"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_booking_done
+msgid "Thank you"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,subject:axs_hotel.mail_booking_checkout
+msgid "Thank you for staying with us ({{ object.name }})"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_rating
+msgid "Thank you for your rating of"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.constraint,message:axs_hotel.constraint_axh_hotel_advance_percent_range
+msgid "The advance payment must be between 0 and 100 percent."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "The advance payment was received: refund it with a credit note if due."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "The commission of this booking is already billed."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.constraint,message:axs_hotel.constraint_axh_booking_line_discount
+msgid "The discount must be between 0 and 100."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/wizard/room_exchange.py:0
+msgid "The exchange date must be a night of the current room stay."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.constraint,message:axs_hotel.constraint_axh_extra_charge_amount_positive
+msgid "The extra charge cannot be negative."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__auto_invoice
+msgid "The final invoice is created and posted when the guest checks out."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/wizard/reschedule.py:0
+msgid "The guest has checked in: only the departure can change."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_exchange_form
+msgid ""
+"The guest moves to the new room from the chosen night. Nights in the new room\n"
+"                    are charged at its room type price; the stay before stays as it was."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.constraint,message:axs_hotel.constraint_axh_room_type_price_positive
+msgid "The night price cannot be negative."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.constraint,message:axs_hotel.constraint_axh_booking_service_quantity
+msgid "The quantity must be positive."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/season.py:0
+msgid "The season ends before it starts."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "The stay of this booking is over; reschedule it first."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "This booking arrives on %s."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "This booking has no agent commission."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/models/booking.py:0
+msgid "This room type is no longer available for these dates."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid ""
+"This room type is no longer available for these dates. Please choose another"
+" one."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_line__date_to
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__date_to
+msgid "To"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_room__cleaning_state__dirty
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_search
+msgid "To Clean"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_housekeeping_task__state__todo
+msgid "To Do"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "To clean"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_service_search
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_task_search
+msgid "Today"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__amount_untaxed
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_list
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_service_list
+msgid "Total"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "Total before taxes"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_service__category__transport
+msgid "Transport"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Trending room types"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__task_type
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_tasks
+msgid "Type"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_booking__activity_exception_decoration
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__activity_exception_decoration
+#: model:ir.model.fields,help:axs_hotel.field_axh_housekeeping_task__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking_service__price_unit
+msgid "Unit Price"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Update Prices"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_housekeeping_task__priority__1
+msgid "Urgent"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-python
+#: code:addons/axs_hotel/wizard/reschedule.py:0
+msgid "Use Check Out for a departure today."
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.cleaning.item,name:axs_hotel.cleaning_floor
+msgid "Vacuum and mop floor"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_season__value
+msgid "Value"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_form
+msgid "Waiting for the advance payment of"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_booking_done
+msgid "We confirm it by email shortly"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields.selection,name:axs_hotel.selection__axh_booking__source__website
+#: model_terms:ir.ui.view,arch_db:axs_hotel.res_config_settings_view_form
+msgid "Website"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_booking__website_message_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_hotel__website_message_ids
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_housekeeping_task__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_res_company__axh_inquiry_to_crm
+#: model:ir.model.fields,field_description:axs_hotel.field_res_config_settings__axh_inquiry_to_crm
+msgid "Website Requests to CRM"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,field_description:axs_hotel.field_axh_room_type__visit_count
+msgid "Website Visits"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_booking__website_message_ids
+#: model:ir.model.fields,help:axs_hotel.field_axh_hotel__website_message_ids
+#: model:ir.model.fields,help:axs_hotel.field_axh_housekeeping_task__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "Website visits"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,subject:axs_hotel.mail_booking_checkin
+msgid "Welcome: your room for booking {{ object.name }}"
+msgstr ""
+
+#. module: axs_hotel
+#: model:ir.model.fields,help:axs_hotel.field_axh_season__sequence
+msgid "When seasons overlap, the first one in this order applies."
+msgstr ""
+
+#. module: axs_hotel
+#: model:axh.amenity,name:axs_hotel.amenity_wifi
+msgid "Wi-Fi"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_booking_done
+msgid "Your booking request"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,subject:axs_hotel.mail_booking_cancelled
+msgid "Your booking {{ object.name }} is cancelled"
+msgstr ""
+
+#. module: axs_hotel
+#: model:mail.template,subject:axs_hotel.mail_booking_confirmed
+msgid "Your booking {{ object.name }} is confirmed"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_tasks
+msgid "[x]"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_room_type
+msgid "adults"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_room_type
+msgid "and"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_booking_done
+msgid "at"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_room_type
+msgid "child"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_room_type
+msgid "children"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "days"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_form
+msgid "e.g. 101"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_room_type_form
+msgid "e.g. Deluxe Sea View"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_hotel_form
+msgid "e.g. Seaside Resort"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "from"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_booking_done
+msgid "is received."
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+msgid "new"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_kanban
+msgid "nights"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_hotel
+msgid "nights, before taxes"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_rating
+msgid "out of 5."
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.website_room_type
+msgid "per night"
+msgstr ""
+
+#. module: axs_hotel
+#. odoo-javascript
+#: code:addons/axs_hotel/static/src/xml/front_desk.xml:0
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+#: model_terms:ir.ui.view,arch_db:axs_hotel.view_booking_kanban
+msgid "to"
+msgstr ""
+
+#. module: axs_hotel
+#: model_terms:ir.ui.view,arch_db:axs_hotel.report_booking
+msgid "until"
+msgstr ""
