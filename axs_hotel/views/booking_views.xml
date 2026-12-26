@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_booking_form" model="ir.ui.view">
+        <field name="name">axh.booking.form</field>
+        <field name="model">axh.booking</field>
+        <field name="arch" type="xml">
+            <form string="Booking">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state != 'draft'" data-hotkey="v"/>
+                    <button name="action_confirm_without_advance" type="object" string="Confirm Without Advance"
+                            invisible="state != 'waiting'" groups="axs_hotel.group_axh_manager"/>
+                    <button name="action_check_in" type="object" string="Check In" class="btn-primary"
+                            invisible="state != 'confirmed'" data-hotkey="i"/>
+                    <button name="action_check_out" type="object" string="Check Out" class="btn-primary"
+                            invisible="state != 'checked_in'" data-hotkey="o"/>
+                    <button name="action_update_prices" type="object" string="Update Prices"
+                            invisible="state != 'draft'"/>
+                    <button name="action_assign_rooms" type="object" string="Assign Rooms"
+                            invisible="state not in ('draft', 'waiting', 'confirmed')"/>
+                    <button name="%(action_reschedule)d" type="action" string="Reschedule"
+                            invisible="state in ('checked_out', 'cancel')"/>
+                    <button name="%(action_room_exchange)d" type="action" string="Exchange Room"
+                            invisible="state not in ('confirmed', 'checked_in')"/>
+                    <button name="action_create_invoice" type="object" string="Create Invoice"
+                            invisible="state not in ('checked_in', 'checked_out') or invoiced"/>
+                    <button name="action_create_commission_bill" type="object" string="Bill Agent Commission"
+                            invisible="not agent_id or commission_bill_id or state != 'checked_out'"
+                            groups="axs_hotel.group_axh_manager"/>
+                    <button name="action_send_rating_request" type="object" string="Ask for a Rating"
+                            invisible="state != 'checked_out' or rating"/>
+                    <button name="%(action_report_booking)d" type="action" string="Print Confirmation"
+                            invisible="state in ('draft', 'cancel')"/>
+                    <button name="action_cancel" type="object" string="Cancel Booking"
+                            invisible="state in ('checked_in', 'checked_out', 'cancel')"
+                            confirm="Cancel this booking? The guest is notified when cancellation emails are on."/>
+                    <button name="action_draft" type="object" string="Reset to Draft"
+                            invisible="state not in ('cancel', 'confirmed', 'waiting')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,checked_in,checked_out"/>
+                </header>
+                <sheet>
+                    <field name="invoiced" invisible="1"/>
+                    <field name="commission_bill_id" invisible="1"/>
+                    <field name="lead_ref" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="invoice_count == 0">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                        <button name="action_open_lead" type="object" class="oe_stat_button" icon="fa-star"
+                                invisible="not lead_ref" string="Opportunity"/>
+                    </div>
+                    <div class="alert alert-warning mb-3" role="alert" invisible="state != 'waiting'">
+                        <field name="advance_invoice_id" invisible="1"/>
+                        Waiting for the advance payment of <field name="advance_amount" class="d-inline fw-bold"/>.
+                        The booking is confirmed automatically when the advance invoice, under Invoices, is paid.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state not in ('draft', 'waiting', 'confirmed')"
+                                   context="{'show_address': 1}" options="{'always_reload': True}"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="hotel_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="agent_id" readonly="state in ('checked_out', 'cancel')"/>
+                        </group>
+                        <group>
+                            <label for="checkin_date" string="Stay"/>
+                            <div class="o_row">
+                                <field name="checkin_date" readonly="state not in ('draft', 'waiting')"/>
+                                <span class="mx-1">to</span>
+                                <field name="checkout_date" readonly="state not in ('draft', 'waiting')"/>
+                            </div>
+                            <field name="nights"/>
+                            <field name="room_names" string="Rooms" invisible="not room_names"/>
+                            <field name="source"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Rooms" name="rooms">
+                            <field name="line_ids" readonly="state in ('checked_out', 'cancel')"
+                                   context="{'default_date_from': checkin_date, 'default_date_to': checkout_date}">
+                                <list editable="bottom">
+                                    <field name="hotel_id" column_invisible="1"/>
+                                    <field name="room_type_id" options="{'no_create': True}"/>
+                                    <field name="room_id" options="{'no_create': True}"/>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="adults"/>
+                                    <field name="teens" optional="hide"/>
+                                    <field name="children" optional="show"/>
+                                    <field name="infants" optional="hide"/>
+                                    <field name="nights"/>
+                                    <field name="discount" optional="hide"/>
+                                    <field name="amount_room" sum="Rooms"/>
+                                    <field name="amount_extra" sum="Extra guests" optional="show"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer" name="totals">
+                                <field name="amount_rooms"/>
+                                <field name="amount_extra"/>
+                                <field name="amount_services"/>
+                                <field name="amount_meals"/>
+                                <field name="amount_untaxed" class="oe_subtotal_footer_separator"/>
+                                <field name="advance_amount" invisible="advance_amount == 0"/>
+                                <field name="commission_amount" invisible="not agent_id" groups="axs_hotel.group_axh_manager"/>
+                                <field name="currency_id" invisible="1"/>
+                            </group>
+                        </page>
+                        <page string="Guests" name="guests">
+                            <field name="guest_ids" context="{'default_booking_id': id}">
+                                <list editable="bottom">
+                                    <field name="booking_id" column_invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="category"/>
+                                    <field name="line_id" options="{'no_create': True}"/>
+                                    <field name="nationality_id" optional="show"/>
+                                    <field name="id_type"/>
+                                    <field name="id_number"/>
+                                    <field name="document" filename="document_name" widget="binary"/>
+                                    <field name="document_name" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Services" name="services">
+                            <field name="service_ids" readonly="state in ('checked_out', 'cancel') or invoiced">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="service_id" options="{'no_create': True}"/>
+                                    <field name="note" optional="show"/>
+                                    <field name="quantity"/>
+                                    <field name="price_unit"/>
+                                    <field name="amount" sum="Services"/>
+                                    <field name="user_id" optional="hide"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Meals" name="meals">
+                            <field name="meal_ids" readonly="state in ('checked_out', 'cancel')">
+                                <list editable="bottom">
+                                    <field name="meal_id" options="{'no_create': True}"/>
+                                    <field name="meal_time"/>
+                                    <field name="persons"/>
+                                    <field name="days"/>
+                                    <field name="price_unit"/>
+                                    <field name="amount" sum="Meals"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes and Rating" name="other">
+                            <group>
+                                <group string="Stay">
+                                    <field name="checked_in_at"/>
+                                    <field name="checked_out_at"/>
+                                    <field name="cancel_reason" invisible="state != 'cancel'"/>
+                                </group>
+                                <group string="Guest Rating">
+                                    <field name="rating" widget="priority" readonly="1"/>
+                                    <field name="rating_comment"/>
+                                    <field name="rating_date"/>
+                                </group>
+                            </group>
+                            <field name="note" placeholder="Special requests, arrival time, preferences..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_booking_list" model="ir.ui.view">
+        <field name="name">axh.booking.list</field>
+        <field name="model">axh.booking</field>
+        <field name="arch" type="xml">
+            <list string="Bookings" decoration-muted="state == 'cancel'" decoration-info="state == 'waiting'"
+                  decoration-success="state == 'checked_in'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="hotel_id" optional="show"/>
+                <field name="checkin_date"/>
+                <field name="checkout_date"/>
+                <field name="nights" optional="show"/>
+                <field name="room_names" string="Rooms" optional="show"/>
+                <field name="adults" optional="hide"/>
+                <field name="children" optional="hide"/>
+                <field name="source" optional="hide"/>
+                <field name="agent_id" optional="hide"/>
+                <field name="amount_untaxed" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-info="state in ('draft', 'waiting')"
+                       decoration-primary="state == 'confirmed'" decoration-success="state in ('checked_in', 'checked_out')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_booking_kanban" model="ir.ui.view">
+        <field name="name">axh.booking.kanban</field>
+        <field name="model">axh.booking</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column" quick_create="false" group_create="false"
+                    records_draggable="false">
+                <field name="state"/>
+                <field name="partner_id"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center mb-2">
+                            <field name="partner_image" widget="image" class="me-2 o_axh_avatar"
+                                   options="{'size': [36, 36]}"/>
+                            <div class="flex-grow-1 overflow-hidden">
+                                <strong class="d-block text-truncate"><field name="partner_id"/></strong>
+                                <span class="text-muted small"><field name="name"/></span>
+                            </div>
+                        </div>
+                        <div class="small">
+                            <i class="fa fa-calendar me-1" title="Stay"/><field name="checkin_date"/> to
+                            <field name="checkout_date"/>
+                        </div>
+                        <div class="small text-muted">
+                            <i class="fa fa-moon-o me-1" title="Nights"/><field name="nights"/> nights
+                            <span class="ms-2" t-if="record.room_names.raw_value"><i class="fa fa-bed me-1" title="Rooms"/><field name="room_names"/></span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <strong><field name="amount_untaxed" widget="monetary"/></strong>
+                            <field name="hotel_id" class="small text-muted"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_booking_calendar" model="ir.ui.view">
+        <field name="name">axh.booking.calendar</field>
+        <field name="model">axh.booking</field>
+        <field name="arch" type="xml">
+            <calendar string="Bookings" date_start="checkin_date" date_stop="checkout_date" color="hotel_id"
+                      mode="month" quick_create="0" event_open_popup="1">
+                <field name="partner_id"/>
+                <field name="room_names"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_booking_pivot" model="ir.ui.view">
+        <field name="name">axh.booking.pivot</field>
+        <field name="model">axh.booking</field>
+        <field name="arch" type="xml">
+            <pivot string="Booking Analysis">
+                <field name="hotel_id" type="row"/>
+                <field name="checkin_date" interval="month" type="col"/>
+                <field name="amount_untaxed" type="measure"/>
+                <field name="nights" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_booking_graph" model="ir.ui.view">
+        <field name="name">axh.booking.graph</field>
+        <field name="model">axh.booking</field>
+        <field name="arch" type="xml">
+            <graph string="Bookings" type="bar">
+                <field name="checkin_date" interval="month"/>
+                <field name="amount_untaxed" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_booking_search" model="ir.ui.view">
+        <field name="name">axh.booking.search</field>
+        <field name="model">axh.booking</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="room_names" string="Room"/>
+                <field name="hotel_id"/>
+                <field name="agent_id"/>
+                <filter name="arrivals" string="Arriving Today"
+                        domain="[('checkin_date', '=', context_today().strftime('%Y-%m-%d')), ('state', '=', 'confirmed')]"/>
+                <filter name="departures" string="Leaving Today"
+                        domain="[('checkout_date', '=', context_today().strftime('%Y-%m-%d')), ('state', '=', 'checked_in')]"/>
+                <filter name="in_house" string="In House" domain="[('state', '=', 'checked_in')]"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="waiting" string="Awaiting Advance" domain="[('state', '=', 'waiting')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="active_stays" string="Not Cancelled" domain="[('state', '!=', 'cancel')]"/>
+                <separator/>
+                <filter name="website" string="From the Website" domain="[('source', '=', 'website')]"/>
+                <filter name="rated" string="Rated" domain="[('rating', '!=', False)]"/>
+                <separator/>
+                <filter name="group_hotel" string="Hotel" context="{'group_by': 'hotel_id'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                <filter name="group_agent" string="Agent" context="{'group_by': 'agent_id'}"/>
+                <filter name="group_checkin" string="Check-in Month" context="{'group_by': 'checkin_date:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_booking" model="ir.actions.act_window">
+        <field name="name">Bookings</field>
+        <field name="res_model">axh.booking</field>
+        <field name="view_mode">kanban,list,form,calendar,pivot,graph</field>
+        <field name="context">{'search_default_active_stays': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first booking</p>
+            <p>Choose the guest, the dates and the rooms. Confirm the booking, check the guest in on arrival and
+                check out at departure: the invoice follows.</p>
+        </field>
+    </record>
+
+    <record id="action_booking_today" model="ir.actions.act_window">
+        <field name="name">Arrivals and Departures</field>
+        <field name="res_model">axh.booking</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_arrivals': 1, 'search_default_departures': 1}</field>
+    </record>
+
+    <!-- Stays: one line per room and period, for analysis -->
+    <record id="view_booking_line_list" model="ir.ui.view">
+        <field name="name">axh.booking.line.list</field>
+        <field name="model">axh.booking.line</field>
+        <field name="arch" type="xml">
+            <list string="Stays" create="0" edit="0">
+                <field name="booking_id"/>
+                <field name="partner_id"/>
+                <field name="hotel_id" optional="show"/>
+                <field name="room_type_id"/>
+                <field name="room_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="nights" sum="Nights"/>
+                <field name="amount" sum="Amount"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_booking_line_pivot" model="ir.ui.view">
+        <field name="name">axh.booking.line.pivot</field>
+        <field name="model">axh.booking.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Stays">
+                <field name="room_type_id" type="row"/>
+                <field name="date_from" interval="month" type="col"/>
+                <field name="nights" type="measure"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_booking_line_search" model="ir.ui.view">
+        <field name="name">axh.booking.line.search</field>
+        <field name="model">axh.booking.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="booking_id"/>
+                <field name="room_id"/>
+                <field name="room_type_id"/>
+                <filter name="sold" string="Confirmed and Later" domain="[('state', 'in', ('confirmed', 'checked_in', 'checked_out'))]"/>
+                <filter name="group_type" string="Room Type" context="{'group_by': 'room_type_id'}"/>
+                <filter name="group_hotel" string="Hotel" context="{'group_by': 'hotel_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_booking_line" model="ir.actions.act_window">
+        <field name="name">Stays Analysis</field>
+        <field name="res_model">axh.booking.line</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="context">{'search_default_sold': 1}</field>
+    </record>
+</odoo>
